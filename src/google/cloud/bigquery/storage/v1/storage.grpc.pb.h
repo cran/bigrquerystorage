@@ -2,7 +2,7 @@
 // If you make any local change, they will be lost.
 // source: google/cloud/bigquery/storage/v1/storage.proto
 // Original file comments:
-// Copyright 2024 Google LLC
+// Copyright 2026 Google LLC
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -84,9 +84,9 @@ class BigQueryRead final {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::cloud::bigquery::storage::v1::ReadSession>>(PrepareAsyncCreateReadSessionRaw(context, request, cq));
     }
     // Reads rows from the stream in the format prescribed by the ReadSession.
-    // Each response contains one or more table rows, up to a maximum of 100 MiB
+    // Each response contains one or more table rows, up to a maximum of 128 MB
     // per response; read requests which attempt to read individual rows larger
-    // than 100 MiB will fail.
+    // than 128 MB will fail.
     // 
     // Each request also returns a set of stream statistics reflecting the current
     // state of the stream.
@@ -143,9 +143,9 @@ class BigQueryRead final {
       virtual void CreateReadSession(::grpc::ClientContext* context, const ::google::cloud::bigquery::storage::v1::CreateReadSessionRequest* request, ::google::cloud::bigquery::storage::v1::ReadSession* response, std::function<void(::grpc::Status)>) = 0;
       virtual void CreateReadSession(::grpc::ClientContext* context, const ::google::cloud::bigquery::storage::v1::CreateReadSessionRequest* request, ::google::cloud::bigquery::storage::v1::ReadSession* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       // Reads rows from the stream in the format prescribed by the ReadSession.
-      // Each response contains one or more table rows, up to a maximum of 100 MiB
+      // Each response contains one or more table rows, up to a maximum of 128 MB
       // per response; read requests which attempt to read individual rows larger
-      // than 100 MiB will fail.
+      // than 128 MB will fail.
       // 
       // Each request also returns a set of stream statistics reflecting the current
       // state of the stream.
@@ -260,9 +260,9 @@ class BigQueryRead final {
     // not require manual clean-up by the caller.
     virtual ::grpc::Status CreateReadSession(::grpc::ServerContext* context, const ::google::cloud::bigquery::storage::v1::CreateReadSessionRequest* request, ::google::cloud::bigquery::storage::v1::ReadSession* response);
     // Reads rows from the stream in the format prescribed by the ReadSession.
-    // Each response contains one or more table rows, up to a maximum of 100 MiB
+    // Each response contains one or more table rows, up to a maximum of 128 MB
     // per response; read requests which attempt to read individual rows larger
-    // than 100 MiB will fail.
+    // than 128 MB will fail.
     // 
     // Each request also returns a set of stream statistics reflecting the current
     // state of the stream.

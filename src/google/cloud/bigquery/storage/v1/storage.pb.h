@@ -62,7 +62,7 @@ struct TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxiliaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[24]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[27]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -98,6 +98,15 @@ extern BatchCommitWriteStreamsRequestDefaultTypeInternal _BatchCommitWriteStream
 class BatchCommitWriteStreamsResponse;
 struct BatchCommitWriteStreamsResponseDefaultTypeInternal;
 extern BatchCommitWriteStreamsResponseDefaultTypeInternal _BatchCommitWriteStreamsResponse_default_instance_;
+class ClientStats;
+struct ClientStatsDefaultTypeInternal;
+extern ClientStatsDefaultTypeInternal _ClientStats_default_instance_;
+class ClientStats_RequestStats;
+struct ClientStats_RequestStatsDefaultTypeInternal;
+extern ClientStats_RequestStatsDefaultTypeInternal _ClientStats_RequestStats_default_instance_;
+class ClientStats_WindowStats;
+struct ClientStats_WindowStatsDefaultTypeInternal;
+extern ClientStats_WindowStatsDefaultTypeInternal _ClientStats_WindowStats_default_instance_;
 class CreateReadSessionRequest;
 struct CreateReadSessionRequestDefaultTypeInternal;
 extern CreateReadSessionRequestDefaultTypeInternal _CreateReadSessionRequest_default_instance_;
@@ -160,6 +169,9 @@ template<> ::google::cloud::bigquery::storage::v1::AppendRowsResponse* Arena::Cr
 template<> ::google::cloud::bigquery::storage::v1::AppendRowsResponse_AppendResult* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::AppendRowsResponse_AppendResult>(Arena*);
 template<> ::google::cloud::bigquery::storage::v1::BatchCommitWriteStreamsRequest* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::BatchCommitWriteStreamsRequest>(Arena*);
 template<> ::google::cloud::bigquery::storage::v1::BatchCommitWriteStreamsResponse* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::BatchCommitWriteStreamsResponse>(Arena*);
+template<> ::google::cloud::bigquery::storage::v1::ClientStats* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats>(Arena*);
+template<> ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats_RequestStats>(Arena*);
+template<> ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats_WindowStats>(Arena*);
 template<> ::google::cloud::bigquery::storage::v1::CreateReadSessionRequest* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::CreateReadSessionRequest>(Arena*);
 template<> ::google::cloud::bigquery::storage::v1::CreateWriteStreamRequest* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::CreateWriteStreamRequest>(Arena*);
 template<> ::google::cloud::bigquery::storage::v1::FinalizeWriteStreamRequest* Arena::CreateMaybeMessage<::google::cloud::bigquery::storage::v1::FinalizeWriteStreamRequest>(Arena*);
@@ -510,6 +522,11 @@ class ReadRowsRequest final :
   static const ReadRowsRequest& default_instance() {
     return *internal_default_instance();
   }
+  enum OutputFormatSerializationOptionsCase {
+    kArrowSerializationOptions = 5,
+    OUTPUT_FORMAT_SERIALIZATION_OPTIONS_NOT_SET = 0,
+  };
+
   static inline const ReadRowsRequest* internal_default_instance() {
     return reinterpret_cast<const ReadRowsRequest*>(
                &_ReadRowsRequest_default_instance_);
@@ -591,6 +608,7 @@ class ReadRowsRequest final :
   enum : int {
     kReadStreamFieldNumber = 1,
     kOffsetFieldNumber = 2,
+    kArrowSerializationOptionsFieldNumber = 5,
   };
   // string read_stream = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = {
   void clear_read_stream();
@@ -615,16 +633,47 @@ class ReadRowsRequest final :
   void _internal_set_offset(int64_t value);
   public:
 
+  // .google.cloud.bigquery.storage.v1.ArrowSerializationOptions arrow_serialization_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_arrow_serialization_options() const;
+  private:
+  bool _internal_has_arrow_serialization_options() const;
+  public:
+  void clear_arrow_serialization_options();
+  const ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions& arrow_serialization_options() const;
+  PROTOBUF_NODISCARD ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* release_arrow_serialization_options();
+  ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* mutable_arrow_serialization_options();
+  void set_allocated_arrow_serialization_options(::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* arrow_serialization_options);
+  private:
+  const ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions& _internal_arrow_serialization_options() const;
+  ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* _internal_mutable_arrow_serialization_options();
+  public:
+  void unsafe_arena_set_allocated_arrow_serialization_options(
+      ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* arrow_serialization_options);
+  ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* unsafe_arena_release_arrow_serialization_options();
+
+  void clear_output_format_serialization_options();
+  OutputFormatSerializationOptionsCase output_format_serialization_options_case() const;
   // @@protoc_insertion_point(class_scope:google.cloud.bigquery.storage.v1.ReadRowsRequest)
  private:
   class _Internal;
+  void set_has_arrow_serialization_options();
+
+  inline bool has_output_format_serialization_options() const;
+  inline void clear_has_output_format_serialization_options();
 
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr read_stream_;
   int64_t offset_;
+  union OutputFormatSerializationOptionsUnion {
+    constexpr OutputFormatSerializationOptionsUnion() : _constinit_{} {}
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
+    ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* arrow_serialization_options_;
+  } output_format_serialization_options_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  uint32_t _oneof_case_[1];
+
   friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto;
 };
 // -------------------------------------------------------------------
@@ -1227,6 +1276,7 @@ class ReadRowsResponse final :
     kThrottleStateFieldNumber = 5,
     kRowCountFieldNumber = 6,
     kUncompressedByteSizeFieldNumber = 9,
+    kTotalEstimatedRowCountFieldNumber = 10,
     kAvroRowsFieldNumber = 3,
     kArrowRecordBatchFieldNumber = 4,
     kAvroSchemaFieldNumber = 7,
@@ -1288,6 +1338,19 @@ class ReadRowsResponse final :
   private:
   int64_t _internal_uncompressed_byte_size() const;
   void _internal_set_uncompressed_byte_size(int64_t value);
+  public:
+
+  // optional int64 total_estimated_row_count = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];
+  bool has_total_estimated_row_count() const;
+  private:
+  bool _internal_has_total_estimated_row_count() const;
+  public:
+  void clear_total_estimated_row_count();
+  int64_t total_estimated_row_count() const;
+  void set_total_estimated_row_count(int64_t value);
+  private:
+  int64_t _internal_total_estimated_row_count() const;
+  void _internal_set_total_estimated_row_count(int64_t value);
   public:
 
   // .google.cloud.bigquery.storage.v1.AvroRows avro_rows = 3;
@@ -1389,6 +1452,7 @@ class ReadRowsResponse final :
   ::google::cloud::bigquery::storage::v1::ThrottleState* throttle_state_;
   int64_t row_count_;
   int64_t uncompressed_byte_size_;
+  int64_t total_estimated_row_count_;
   union RowsUnion {
     constexpr RowsUnion() : _constinit_{} {}
       ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
@@ -2457,6 +2521,7 @@ class AppendRowsRequest final :
     kWriteStreamFieldNumber = 1,
     kTraceIdFieldNumber = 6,
     kOffsetFieldNumber = 2,
+    kClientStatsFieldNumber = 9,
     kDefaultMissingValueInterpretationFieldNumber = 8,
     kProtoRowsFieldNumber = 4,
     kArrowRowsFieldNumber = 5,
@@ -2523,6 +2588,24 @@ class AppendRowsRequest final :
   void unsafe_arena_set_allocated_offset(
       ::PROTOBUF_NAMESPACE_ID::Int64Value* offset);
   ::PROTOBUF_NAMESPACE_ID::Int64Value* unsafe_arena_release_offset();
+
+  // .google.cloud.bigquery.storage.v1.ClientStats client_stats = 9 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_client_stats() const;
+  private:
+  bool _internal_has_client_stats() const;
+  public:
+  void clear_client_stats();
+  const ::google::cloud::bigquery::storage::v1::ClientStats& client_stats() const;
+  PROTOBUF_NODISCARD ::google::cloud::bigquery::storage::v1::ClientStats* release_client_stats();
+  ::google::cloud::bigquery::storage::v1::ClientStats* mutable_client_stats();
+  void set_allocated_client_stats(::google::cloud::bigquery::storage::v1::ClientStats* client_stats);
+  private:
+  const ::google::cloud::bigquery::storage::v1::ClientStats& _internal_client_stats() const;
+  ::google::cloud::bigquery::storage::v1::ClientStats* _internal_mutable_client_stats();
+  public:
+  void unsafe_arena_set_allocated_client_stats(
+      ::google::cloud::bigquery::storage::v1::ClientStats* client_stats);
+  ::google::cloud::bigquery::storage::v1::ClientStats* unsafe_arena_release_client_stats();
 
   // .google.cloud.bigquery.storage.v1.AppendRowsRequest.MissingValueInterpretation default_missing_value_interpretation = 8 [(.google.api.field_behavior) = OPTIONAL];
   void clear_default_missing_value_interpretation();
@@ -2591,6 +2674,7 @@ class AppendRowsRequest final :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr write_stream_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr trace_id_;
   ::PROTOBUF_NAMESPACE_ID::Int64Value* offset_;
+  ::google::cloud::bigquery::storage::v1::ClientStats* client_stats_;
   int default_missing_value_interpretation_;
   union RowsUnion {
     constexpr RowsUnion() : _constinit_{} {}
@@ -4575,6 +4659,606 @@ class RowError final :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto;
 };
+// -------------------------------------------------------------------
+
+class ClientStats_RequestStats final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:google.cloud.bigquery.storage.v1.ClientStats.RequestStats) */ {
+ public:
+  inline ClientStats_RequestStats() : ClientStats_RequestStats(nullptr) {}
+  ~ClientStats_RequestStats() override;
+  explicit constexpr ClientStats_RequestStats(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ClientStats_RequestStats(const ClientStats_RequestStats& from);
+  ClientStats_RequestStats(ClientStats_RequestStats&& from) noexcept
+    : ClientStats_RequestStats() {
+    *this = ::std::move(from);
+  }
+
+  inline ClientStats_RequestStats& operator=(const ClientStats_RequestStats& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ClientStats_RequestStats& operator=(ClientStats_RequestStats&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ClientStats_RequestStats& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ClientStats_RequestStats* internal_default_instance() {
+    return reinterpret_cast<const ClientStats_RequestStats*>(
+               &_ClientStats_RequestStats_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    24;
+
+  friend void swap(ClientStats_RequestStats& a, ClientStats_RequestStats& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ClientStats_RequestStats* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ClientStats_RequestStats* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ClientStats_RequestStats* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ClientStats_RequestStats>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ClientStats_RequestStats& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom(const ClientStats_RequestStats& from);
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to, const ::PROTOBUF_NAMESPACE_ID::Message& from);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ClientStats_RequestStats* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "google.cloud.bigquery.storage.v1.ClientStats.RequestStats";
+  }
+  protected:
+  explicit ClientStats_RequestStats(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSendTimeMillisFieldNumber = 1,
+    kQueuedRequestsCountFieldNumber = 2,
+  };
+  // optional int64 send_time_millis = 1 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_send_time_millis() const;
+  private:
+  bool _internal_has_send_time_millis() const;
+  public:
+  void clear_send_time_millis();
+  int64_t send_time_millis() const;
+  void set_send_time_millis(int64_t value);
+  private:
+  int64_t _internal_send_time_millis() const;
+  void _internal_set_send_time_millis(int64_t value);
+  public:
+
+  // optional int64 queued_requests_count = 2 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_queued_requests_count() const;
+  private:
+  bool _internal_has_queued_requests_count() const;
+  public:
+  void clear_queued_requests_count();
+  int64_t queued_requests_count() const;
+  void set_queued_requests_count(int64_t value);
+  private:
+  int64_t _internal_queued_requests_count() const;
+  void _internal_set_queued_requests_count(int64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:google.cloud.bigquery.storage.v1.ClientStats.RequestStats)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  int64_t send_time_millis_;
+  int64_t queued_requests_count_;
+  friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ClientStats_WindowStats final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:google.cloud.bigquery.storage.v1.ClientStats.WindowStats) */ {
+ public:
+  inline ClientStats_WindowStats() : ClientStats_WindowStats(nullptr) {}
+  ~ClientStats_WindowStats() override;
+  explicit constexpr ClientStats_WindowStats(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ClientStats_WindowStats(const ClientStats_WindowStats& from);
+  ClientStats_WindowStats(ClientStats_WindowStats&& from) noexcept
+    : ClientStats_WindowStats() {
+    *this = ::std::move(from);
+  }
+
+  inline ClientStats_WindowStats& operator=(const ClientStats_WindowStats& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ClientStats_WindowStats& operator=(ClientStats_WindowStats&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ClientStats_WindowStats& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ClientStats_WindowStats* internal_default_instance() {
+    return reinterpret_cast<const ClientStats_WindowStats*>(
+               &_ClientStats_WindowStats_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    25;
+
+  friend void swap(ClientStats_WindowStats& a, ClientStats_WindowStats& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ClientStats_WindowStats* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ClientStats_WindowStats* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ClientStats_WindowStats* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ClientStats_WindowStats>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ClientStats_WindowStats& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom(const ClientStats_WindowStats& from);
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to, const ::PROTOBUF_NAMESPACE_ID::Message& from);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ClientStats_WindowStats* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "google.cloud.bigquery.storage.v1.ClientStats.WindowStats";
+  }
+  protected:
+  explicit ClientStats_WindowStats(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMaxResponseLatencyMillisFieldNumber = 1,
+    kAvgResponseLatencyMillisFieldNumber = 2,
+    kLongestWaitNoResponseMillisFieldNumber = 3,
+    kRequestsSentCountFieldNumber = 4,
+    kResponsesReceivedCountFieldNumber = 5,
+    kBytesSentCountFieldNumber = 6,
+    kWindowStartTimeEpochMillisFieldNumber = 7,
+    kWindowMillisFieldNumber = 8,
+  };
+  // optional int64 max_response_latency_millis = 1 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_max_response_latency_millis() const;
+  private:
+  bool _internal_has_max_response_latency_millis() const;
+  public:
+  void clear_max_response_latency_millis();
+  int64_t max_response_latency_millis() const;
+  void set_max_response_latency_millis(int64_t value);
+  private:
+  int64_t _internal_max_response_latency_millis() const;
+  void _internal_set_max_response_latency_millis(int64_t value);
+  public:
+
+  // optional int64 avg_response_latency_millis = 2 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_avg_response_latency_millis() const;
+  private:
+  bool _internal_has_avg_response_latency_millis() const;
+  public:
+  void clear_avg_response_latency_millis();
+  int64_t avg_response_latency_millis() const;
+  void set_avg_response_latency_millis(int64_t value);
+  private:
+  int64_t _internal_avg_response_latency_millis() const;
+  void _internal_set_avg_response_latency_millis(int64_t value);
+  public:
+
+  // optional int64 longest_wait_no_response_millis = 3 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_longest_wait_no_response_millis() const;
+  private:
+  bool _internal_has_longest_wait_no_response_millis() const;
+  public:
+  void clear_longest_wait_no_response_millis();
+  int64_t longest_wait_no_response_millis() const;
+  void set_longest_wait_no_response_millis(int64_t value);
+  private:
+  int64_t _internal_longest_wait_no_response_millis() const;
+  void _internal_set_longest_wait_no_response_millis(int64_t value);
+  public:
+
+  // optional int64 requests_sent_count = 4 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_requests_sent_count() const;
+  private:
+  bool _internal_has_requests_sent_count() const;
+  public:
+  void clear_requests_sent_count();
+  int64_t requests_sent_count() const;
+  void set_requests_sent_count(int64_t value);
+  private:
+  int64_t _internal_requests_sent_count() const;
+  void _internal_set_requests_sent_count(int64_t value);
+  public:
+
+  // optional int64 responses_received_count = 5 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_responses_received_count() const;
+  private:
+  bool _internal_has_responses_received_count() const;
+  public:
+  void clear_responses_received_count();
+  int64_t responses_received_count() const;
+  void set_responses_received_count(int64_t value);
+  private:
+  int64_t _internal_responses_received_count() const;
+  void _internal_set_responses_received_count(int64_t value);
+  public:
+
+  // optional int64 bytes_sent_count = 6 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_bytes_sent_count() const;
+  private:
+  bool _internal_has_bytes_sent_count() const;
+  public:
+  void clear_bytes_sent_count();
+  int64_t bytes_sent_count() const;
+  void set_bytes_sent_count(int64_t value);
+  private:
+  int64_t _internal_bytes_sent_count() const;
+  void _internal_set_bytes_sent_count(int64_t value);
+  public:
+
+  // optional int64 window_start_time_epoch_millis = 7 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_window_start_time_epoch_millis() const;
+  private:
+  bool _internal_has_window_start_time_epoch_millis() const;
+  public:
+  void clear_window_start_time_epoch_millis();
+  int64_t window_start_time_epoch_millis() const;
+  void set_window_start_time_epoch_millis(int64_t value);
+  private:
+  int64_t _internal_window_start_time_epoch_millis() const;
+  void _internal_set_window_start_time_epoch_millis(int64_t value);
+  public:
+
+  // optional int64 window_millis = 8 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_window_millis() const;
+  private:
+  bool _internal_has_window_millis() const;
+  public:
+  void clear_window_millis();
+  int64_t window_millis() const;
+  void set_window_millis(int64_t value);
+  private:
+  int64_t _internal_window_millis() const;
+  void _internal_set_window_millis(int64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:google.cloud.bigquery.storage.v1.ClientStats.WindowStats)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  int64_t max_response_latency_millis_;
+  int64_t avg_response_latency_millis_;
+  int64_t longest_wait_no_response_millis_;
+  int64_t requests_sent_count_;
+  int64_t responses_received_count_;
+  int64_t bytes_sent_count_;
+  int64_t window_start_time_epoch_millis_;
+  int64_t window_millis_;
+  friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ClientStats final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:google.cloud.bigquery.storage.v1.ClientStats) */ {
+ public:
+  inline ClientStats() : ClientStats(nullptr) {}
+  ~ClientStats() override;
+  explicit constexpr ClientStats(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ClientStats(const ClientStats& from);
+  ClientStats(ClientStats&& from) noexcept
+    : ClientStats() {
+    *this = ::std::move(from);
+  }
+
+  inline ClientStats& operator=(const ClientStats& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ClientStats& operator=(ClientStats&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ClientStats& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ClientStats* internal_default_instance() {
+    return reinterpret_cast<const ClientStats*>(
+               &_ClientStats_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    26;
+
+  friend void swap(ClientStats& a, ClientStats& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ClientStats* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ClientStats* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ClientStats* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ClientStats>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ClientStats& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom(const ClientStats& from);
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to, const ::PROTOBUF_NAMESPACE_ID::Message& from);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ClientStats* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "google.cloud.bigquery.storage.v1.ClientStats";
+  }
+  protected:
+  explicit ClientStats(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  typedef ClientStats_RequestStats RequestStats;
+  typedef ClientStats_WindowStats WindowStats;
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRequestStatsFieldNumber = 1,
+    kWindowStatsFieldNumber = 2,
+  };
+  // .google.cloud.bigquery.storage.v1.ClientStats.RequestStats request_stats = 1 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_request_stats() const;
+  private:
+  bool _internal_has_request_stats() const;
+  public:
+  void clear_request_stats();
+  const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats& request_stats() const;
+  PROTOBUF_NODISCARD ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* release_request_stats();
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* mutable_request_stats();
+  void set_allocated_request_stats(::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* request_stats);
+  private:
+  const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats& _internal_request_stats() const;
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* _internal_mutable_request_stats();
+  public:
+  void unsafe_arena_set_allocated_request_stats(
+      ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* request_stats);
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* unsafe_arena_release_request_stats();
+
+  // .google.cloud.bigquery.storage.v1.ClientStats.WindowStats window_stats = 2 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_window_stats() const;
+  private:
+  bool _internal_has_window_stats() const;
+  public:
+  void clear_window_stats();
+  const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats& window_stats() const;
+  PROTOBUF_NODISCARD ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* release_window_stats();
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* mutable_window_stats();
+  void set_allocated_window_stats(::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* window_stats);
+  private:
+  const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats& _internal_window_stats() const;
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* _internal_mutable_window_stats();
+  public:
+  void unsafe_arena_set_allocated_window_stats(
+      ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* window_stats);
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* unsafe_arena_release_window_stats();
+
+  // @@protoc_insertion_point(class_scope:google.cloud.bigquery.storage.v1.ClientStats)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* request_stats_;
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* window_stats_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2fstorage_2eproto;
+};
 // ===================================================================
 
 
@@ -4838,6 +5522,81 @@ inline void ReadRowsRequest::set_offset(int64_t value) {
   // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ReadRowsRequest.offset)
 }
 
+// .google.cloud.bigquery.storage.v1.ArrowSerializationOptions arrow_serialization_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ReadRowsRequest::_internal_has_arrow_serialization_options() const {
+  return output_format_serialization_options_case() == kArrowSerializationOptions;
+}
+inline bool ReadRowsRequest::has_arrow_serialization_options() const {
+  return _internal_has_arrow_serialization_options();
+}
+inline void ReadRowsRequest::set_has_arrow_serialization_options() {
+  _oneof_case_[0] = kArrowSerializationOptions;
+}
+inline ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* ReadRowsRequest::release_arrow_serialization_options() {
+  // @@protoc_insertion_point(field_release:google.cloud.bigquery.storage.v1.ReadRowsRequest.arrow_serialization_options)
+  if (_internal_has_arrow_serialization_options()) {
+    clear_has_output_format_serialization_options();
+      ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* temp = output_format_serialization_options_.arrow_serialization_options_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    output_format_serialization_options_.arrow_serialization_options_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions& ReadRowsRequest::_internal_arrow_serialization_options() const {
+  return _internal_has_arrow_serialization_options()
+      ? *output_format_serialization_options_.arrow_serialization_options_
+      : reinterpret_cast< ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions&>(::google::cloud::bigquery::storage::v1::_ArrowSerializationOptions_default_instance_);
+}
+inline const ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions& ReadRowsRequest::arrow_serialization_options() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ReadRowsRequest.arrow_serialization_options)
+  return _internal_arrow_serialization_options();
+}
+inline ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* ReadRowsRequest::unsafe_arena_release_arrow_serialization_options() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:google.cloud.bigquery.storage.v1.ReadRowsRequest.arrow_serialization_options)
+  if (_internal_has_arrow_serialization_options()) {
+    clear_has_output_format_serialization_options();
+    ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* temp = output_format_serialization_options_.arrow_serialization_options_;
+    output_format_serialization_options_.arrow_serialization_options_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void ReadRowsRequest::unsafe_arena_set_allocated_arrow_serialization_options(::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* arrow_serialization_options) {
+  clear_output_format_serialization_options();
+  if (arrow_serialization_options) {
+    set_has_arrow_serialization_options();
+    output_format_serialization_options_.arrow_serialization_options_ = arrow_serialization_options;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:google.cloud.bigquery.storage.v1.ReadRowsRequest.arrow_serialization_options)
+}
+inline ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* ReadRowsRequest::_internal_mutable_arrow_serialization_options() {
+  if (!_internal_has_arrow_serialization_options()) {
+    clear_output_format_serialization_options();
+    set_has_arrow_serialization_options();
+    output_format_serialization_options_.arrow_serialization_options_ = CreateMaybeMessage< ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions >(GetArenaForAllocation());
+  }
+  return output_format_serialization_options_.arrow_serialization_options_;
+}
+inline ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* ReadRowsRequest::mutable_arrow_serialization_options() {
+  ::google::cloud::bigquery::storage::v1::ArrowSerializationOptions* _msg = _internal_mutable_arrow_serialization_options();
+  // @@protoc_insertion_point(field_mutable:google.cloud.bigquery.storage.v1.ReadRowsRequest.arrow_serialization_options)
+  return _msg;
+}
+
+inline bool ReadRowsRequest::has_output_format_serialization_options() const {
+  return output_format_serialization_options_case() != OUTPUT_FORMAT_SERIALIZATION_OPTIONS_NOT_SET;
+}
+inline void ReadRowsRequest::clear_has_output_format_serialization_options() {
+  _oneof_case_[0] = OUTPUT_FORMAT_SERIALIZATION_OPTIONS_NOT_SET;
+}
+inline ReadRowsRequest::OutputFormatSerializationOptionsCase ReadRowsRequest::output_format_serialization_options_case() const {
+  return ReadRowsRequest::OutputFormatSerializationOptionsCase(_oneof_case_[0]);
+}
 // -------------------------------------------------------------------
 
 // ThrottleState
@@ -5494,6 +6253,34 @@ inline void ReadRowsResponse::_internal_set_uncompressed_byte_size(int64_t value
 inline void ReadRowsResponse::set_uncompressed_byte_size(int64_t value) {
   _internal_set_uncompressed_byte_size(value);
   // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ReadRowsResponse.uncompressed_byte_size)
+}
+
+// optional int64 total_estimated_row_count = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];
+inline bool ReadRowsResponse::_internal_has_total_estimated_row_count() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool ReadRowsResponse::has_total_estimated_row_count() const {
+  return _internal_has_total_estimated_row_count();
+}
+inline void ReadRowsResponse::clear_total_estimated_row_count() {
+  total_estimated_row_count_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline int64_t ReadRowsResponse::_internal_total_estimated_row_count() const {
+  return total_estimated_row_count_;
+}
+inline int64_t ReadRowsResponse::total_estimated_row_count() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ReadRowsResponse.total_estimated_row_count)
+  return _internal_total_estimated_row_count();
+}
+inline void ReadRowsResponse::_internal_set_total_estimated_row_count(int64_t value) {
+  _has_bits_[0] |= 0x00000002u;
+  total_estimated_row_count_ = value;
+}
+inline void ReadRowsResponse::set_total_estimated_row_count(int64_t value) {
+  _internal_set_total_estimated_row_count(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ReadRowsResponse.total_estimated_row_count)
 }
 
 inline bool ReadRowsResponse::has_rows() const {
@@ -6647,6 +7434,96 @@ inline void AppendRowsRequest::_internal_set_default_missing_value_interpretatio
 inline void AppendRowsRequest::set_default_missing_value_interpretation(::google::cloud::bigquery::storage::v1::AppendRowsRequest_MissingValueInterpretation value) {
   _internal_set_default_missing_value_interpretation(value);
   // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.AppendRowsRequest.default_missing_value_interpretation)
+}
+
+// .google.cloud.bigquery.storage.v1.ClientStats client_stats = 9 [(.google.api.field_behavior) = OPTIONAL];
+inline bool AppendRowsRequest::_internal_has_client_stats() const {
+  return this != internal_default_instance() && client_stats_ != nullptr;
+}
+inline bool AppendRowsRequest::has_client_stats() const {
+  return _internal_has_client_stats();
+}
+inline void AppendRowsRequest::clear_client_stats() {
+  if (GetArenaForAllocation() == nullptr && client_stats_ != nullptr) {
+    delete client_stats_;
+  }
+  client_stats_ = nullptr;
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats& AppendRowsRequest::_internal_client_stats() const {
+  const ::google::cloud::bigquery::storage::v1::ClientStats* p = client_stats_;
+  return p != nullptr ? *p : reinterpret_cast<const ::google::cloud::bigquery::storage::v1::ClientStats&>(
+      ::google::cloud::bigquery::storage::v1::_ClientStats_default_instance_);
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats& AppendRowsRequest::client_stats() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.AppendRowsRequest.client_stats)
+  return _internal_client_stats();
+}
+inline void AppendRowsRequest::unsafe_arena_set_allocated_client_stats(
+    ::google::cloud::bigquery::storage::v1::ClientStats* client_stats) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(client_stats_);
+  }
+  client_stats_ = client_stats;
+  if (client_stats) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:google.cloud.bigquery.storage.v1.AppendRowsRequest.client_stats)
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats* AppendRowsRequest::release_client_stats() {
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats* temp = client_stats_;
+  client_stats_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats* AppendRowsRequest::unsafe_arena_release_client_stats() {
+  // @@protoc_insertion_point(field_release:google.cloud.bigquery.storage.v1.AppendRowsRequest.client_stats)
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats* temp = client_stats_;
+  client_stats_ = nullptr;
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats* AppendRowsRequest::_internal_mutable_client_stats() {
+  
+  if (client_stats_ == nullptr) {
+    auto* p = CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats>(GetArenaForAllocation());
+    client_stats_ = p;
+  }
+  return client_stats_;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats* AppendRowsRequest::mutable_client_stats() {
+  ::google::cloud::bigquery::storage::v1::ClientStats* _msg = _internal_mutable_client_stats();
+  // @@protoc_insertion_point(field_mutable:google.cloud.bigquery.storage.v1.AppendRowsRequest.client_stats)
+  return _msg;
+}
+inline void AppendRowsRequest::set_allocated_client_stats(::google::cloud::bigquery::storage::v1::ClientStats* client_stats) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete client_stats_;
+  }
+  if (client_stats) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::google::cloud::bigquery::storage::v1::ClientStats>::GetOwningArena(client_stats);
+    if (message_arena != submessage_arena) {
+      client_stats = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, client_stats, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  client_stats_ = client_stats;
+  // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.AppendRowsRequest.client_stats)
 }
 
 inline bool AppendRowsRequest::has_rows() const {
@@ -7878,9 +8755,487 @@ inline void RowError::set_allocated_message(std::string* message) {
   // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.RowError.message)
 }
 
+// -------------------------------------------------------------------
+
+// ClientStats_RequestStats
+
+// optional int64 send_time_millis = 1 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_RequestStats::_internal_has_send_time_millis() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool ClientStats_RequestStats::has_send_time_millis() const {
+  return _internal_has_send_time_millis();
+}
+inline void ClientStats_RequestStats::clear_send_time_millis() {
+  send_time_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline int64_t ClientStats_RequestStats::_internal_send_time_millis() const {
+  return send_time_millis_;
+}
+inline int64_t ClientStats_RequestStats::send_time_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.RequestStats.send_time_millis)
+  return _internal_send_time_millis();
+}
+inline void ClientStats_RequestStats::_internal_set_send_time_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000001u;
+  send_time_millis_ = value;
+}
+inline void ClientStats_RequestStats::set_send_time_millis(int64_t value) {
+  _internal_set_send_time_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.RequestStats.send_time_millis)
+}
+
+// optional int64 queued_requests_count = 2 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_RequestStats::_internal_has_queued_requests_count() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool ClientStats_RequestStats::has_queued_requests_count() const {
+  return _internal_has_queued_requests_count();
+}
+inline void ClientStats_RequestStats::clear_queued_requests_count() {
+  queued_requests_count_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline int64_t ClientStats_RequestStats::_internal_queued_requests_count() const {
+  return queued_requests_count_;
+}
+inline int64_t ClientStats_RequestStats::queued_requests_count() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.RequestStats.queued_requests_count)
+  return _internal_queued_requests_count();
+}
+inline void ClientStats_RequestStats::_internal_set_queued_requests_count(int64_t value) {
+  _has_bits_[0] |= 0x00000002u;
+  queued_requests_count_ = value;
+}
+inline void ClientStats_RequestStats::set_queued_requests_count(int64_t value) {
+  _internal_set_queued_requests_count(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.RequestStats.queued_requests_count)
+}
+
+// -------------------------------------------------------------------
+
+// ClientStats_WindowStats
+
+// optional int64 max_response_latency_millis = 1 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_max_response_latency_millis() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_max_response_latency_millis() const {
+  return _internal_has_max_response_latency_millis();
+}
+inline void ClientStats_WindowStats::clear_max_response_latency_millis() {
+  max_response_latency_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline int64_t ClientStats_WindowStats::_internal_max_response_latency_millis() const {
+  return max_response_latency_millis_;
+}
+inline int64_t ClientStats_WindowStats::max_response_latency_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.max_response_latency_millis)
+  return _internal_max_response_latency_millis();
+}
+inline void ClientStats_WindowStats::_internal_set_max_response_latency_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000001u;
+  max_response_latency_millis_ = value;
+}
+inline void ClientStats_WindowStats::set_max_response_latency_millis(int64_t value) {
+  _internal_set_max_response_latency_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.max_response_latency_millis)
+}
+
+// optional int64 avg_response_latency_millis = 2 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_avg_response_latency_millis() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_avg_response_latency_millis() const {
+  return _internal_has_avg_response_latency_millis();
+}
+inline void ClientStats_WindowStats::clear_avg_response_latency_millis() {
+  avg_response_latency_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline int64_t ClientStats_WindowStats::_internal_avg_response_latency_millis() const {
+  return avg_response_latency_millis_;
+}
+inline int64_t ClientStats_WindowStats::avg_response_latency_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.avg_response_latency_millis)
+  return _internal_avg_response_latency_millis();
+}
+inline void ClientStats_WindowStats::_internal_set_avg_response_latency_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000002u;
+  avg_response_latency_millis_ = value;
+}
+inline void ClientStats_WindowStats::set_avg_response_latency_millis(int64_t value) {
+  _internal_set_avg_response_latency_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.avg_response_latency_millis)
+}
+
+// optional int64 longest_wait_no_response_millis = 3 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_longest_wait_no_response_millis() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_longest_wait_no_response_millis() const {
+  return _internal_has_longest_wait_no_response_millis();
+}
+inline void ClientStats_WindowStats::clear_longest_wait_no_response_millis() {
+  longest_wait_no_response_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline int64_t ClientStats_WindowStats::_internal_longest_wait_no_response_millis() const {
+  return longest_wait_no_response_millis_;
+}
+inline int64_t ClientStats_WindowStats::longest_wait_no_response_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.longest_wait_no_response_millis)
+  return _internal_longest_wait_no_response_millis();
+}
+inline void ClientStats_WindowStats::_internal_set_longest_wait_no_response_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000004u;
+  longest_wait_no_response_millis_ = value;
+}
+inline void ClientStats_WindowStats::set_longest_wait_no_response_millis(int64_t value) {
+  _internal_set_longest_wait_no_response_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.longest_wait_no_response_millis)
+}
+
+// optional int64 requests_sent_count = 4 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_requests_sent_count() const {
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_requests_sent_count() const {
+  return _internal_has_requests_sent_count();
+}
+inline void ClientStats_WindowStats::clear_requests_sent_count() {
+  requests_sent_count_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline int64_t ClientStats_WindowStats::_internal_requests_sent_count() const {
+  return requests_sent_count_;
+}
+inline int64_t ClientStats_WindowStats::requests_sent_count() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.requests_sent_count)
+  return _internal_requests_sent_count();
+}
+inline void ClientStats_WindowStats::_internal_set_requests_sent_count(int64_t value) {
+  _has_bits_[0] |= 0x00000008u;
+  requests_sent_count_ = value;
+}
+inline void ClientStats_WindowStats::set_requests_sent_count(int64_t value) {
+  _internal_set_requests_sent_count(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.requests_sent_count)
+}
+
+// optional int64 responses_received_count = 5 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_responses_received_count() const {
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_responses_received_count() const {
+  return _internal_has_responses_received_count();
+}
+inline void ClientStats_WindowStats::clear_responses_received_count() {
+  responses_received_count_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline int64_t ClientStats_WindowStats::_internal_responses_received_count() const {
+  return responses_received_count_;
+}
+inline int64_t ClientStats_WindowStats::responses_received_count() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.responses_received_count)
+  return _internal_responses_received_count();
+}
+inline void ClientStats_WindowStats::_internal_set_responses_received_count(int64_t value) {
+  _has_bits_[0] |= 0x00000010u;
+  responses_received_count_ = value;
+}
+inline void ClientStats_WindowStats::set_responses_received_count(int64_t value) {
+  _internal_set_responses_received_count(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.responses_received_count)
+}
+
+// optional int64 bytes_sent_count = 6 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_bytes_sent_count() const {
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_bytes_sent_count() const {
+  return _internal_has_bytes_sent_count();
+}
+inline void ClientStats_WindowStats::clear_bytes_sent_count() {
+  bytes_sent_count_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline int64_t ClientStats_WindowStats::_internal_bytes_sent_count() const {
+  return bytes_sent_count_;
+}
+inline int64_t ClientStats_WindowStats::bytes_sent_count() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.bytes_sent_count)
+  return _internal_bytes_sent_count();
+}
+inline void ClientStats_WindowStats::_internal_set_bytes_sent_count(int64_t value) {
+  _has_bits_[0] |= 0x00000020u;
+  bytes_sent_count_ = value;
+}
+inline void ClientStats_WindowStats::set_bytes_sent_count(int64_t value) {
+  _internal_set_bytes_sent_count(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.bytes_sent_count)
+}
+
+// optional int64 window_start_time_epoch_millis = 7 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_window_start_time_epoch_millis() const {
+  bool value = (_has_bits_[0] & 0x00000040u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_window_start_time_epoch_millis() const {
+  return _internal_has_window_start_time_epoch_millis();
+}
+inline void ClientStats_WindowStats::clear_window_start_time_epoch_millis() {
+  window_start_time_epoch_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline int64_t ClientStats_WindowStats::_internal_window_start_time_epoch_millis() const {
+  return window_start_time_epoch_millis_;
+}
+inline int64_t ClientStats_WindowStats::window_start_time_epoch_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.window_start_time_epoch_millis)
+  return _internal_window_start_time_epoch_millis();
+}
+inline void ClientStats_WindowStats::_internal_set_window_start_time_epoch_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000040u;
+  window_start_time_epoch_millis_ = value;
+}
+inline void ClientStats_WindowStats::set_window_start_time_epoch_millis(int64_t value) {
+  _internal_set_window_start_time_epoch_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.window_start_time_epoch_millis)
+}
+
+// optional int64 window_millis = 8 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats_WindowStats::_internal_has_window_millis() const {
+  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  return value;
+}
+inline bool ClientStats_WindowStats::has_window_millis() const {
+  return _internal_has_window_millis();
+}
+inline void ClientStats_WindowStats::clear_window_millis() {
+  window_millis_ = int64_t{0};
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline int64_t ClientStats_WindowStats::_internal_window_millis() const {
+  return window_millis_;
+}
+inline int64_t ClientStats_WindowStats::window_millis() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.window_millis)
+  return _internal_window_millis();
+}
+inline void ClientStats_WindowStats::_internal_set_window_millis(int64_t value) {
+  _has_bits_[0] |= 0x00000080u;
+  window_millis_ = value;
+}
+inline void ClientStats_WindowStats::set_window_millis(int64_t value) {
+  _internal_set_window_millis(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.ClientStats.WindowStats.window_millis)
+}
+
+// -------------------------------------------------------------------
+
+// ClientStats
+
+// .google.cloud.bigquery.storage.v1.ClientStats.RequestStats request_stats = 1 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats::_internal_has_request_stats() const {
+  return this != internal_default_instance() && request_stats_ != nullptr;
+}
+inline bool ClientStats::has_request_stats() const {
+  return _internal_has_request_stats();
+}
+inline void ClientStats::clear_request_stats() {
+  if (GetArenaForAllocation() == nullptr && request_stats_ != nullptr) {
+    delete request_stats_;
+  }
+  request_stats_ = nullptr;
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats& ClientStats::_internal_request_stats() const {
+  const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* p = request_stats_;
+  return p != nullptr ? *p : reinterpret_cast<const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats&>(
+      ::google::cloud::bigquery::storage::v1::_ClientStats_RequestStats_default_instance_);
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats& ClientStats::request_stats() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.request_stats)
+  return _internal_request_stats();
+}
+inline void ClientStats::unsafe_arena_set_allocated_request_stats(
+    ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* request_stats) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(request_stats_);
+  }
+  request_stats_ = request_stats;
+  if (request_stats) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:google.cloud.bigquery.storage.v1.ClientStats.request_stats)
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* ClientStats::release_request_stats() {
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* temp = request_stats_;
+  request_stats_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* ClientStats::unsafe_arena_release_request_stats() {
+  // @@protoc_insertion_point(field_release:google.cloud.bigquery.storage.v1.ClientStats.request_stats)
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* temp = request_stats_;
+  request_stats_ = nullptr;
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* ClientStats::_internal_mutable_request_stats() {
+  
+  if (request_stats_ == nullptr) {
+    auto* p = CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats_RequestStats>(GetArenaForAllocation());
+    request_stats_ = p;
+  }
+  return request_stats_;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* ClientStats::mutable_request_stats() {
+  ::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* _msg = _internal_mutable_request_stats();
+  // @@protoc_insertion_point(field_mutable:google.cloud.bigquery.storage.v1.ClientStats.request_stats)
+  return _msg;
+}
+inline void ClientStats::set_allocated_request_stats(::google::cloud::bigquery::storage::v1::ClientStats_RequestStats* request_stats) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete request_stats_;
+  }
+  if (request_stats) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::google::cloud::bigquery::storage::v1::ClientStats_RequestStats>::GetOwningArena(request_stats);
+    if (message_arena != submessage_arena) {
+      request_stats = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, request_stats, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  request_stats_ = request_stats;
+  // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.ClientStats.request_stats)
+}
+
+// .google.cloud.bigquery.storage.v1.ClientStats.WindowStats window_stats = 2 [(.google.api.field_behavior) = OPTIONAL];
+inline bool ClientStats::_internal_has_window_stats() const {
+  return this != internal_default_instance() && window_stats_ != nullptr;
+}
+inline bool ClientStats::has_window_stats() const {
+  return _internal_has_window_stats();
+}
+inline void ClientStats::clear_window_stats() {
+  if (GetArenaForAllocation() == nullptr && window_stats_ != nullptr) {
+    delete window_stats_;
+  }
+  window_stats_ = nullptr;
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats& ClientStats::_internal_window_stats() const {
+  const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* p = window_stats_;
+  return p != nullptr ? *p : reinterpret_cast<const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats&>(
+      ::google::cloud::bigquery::storage::v1::_ClientStats_WindowStats_default_instance_);
+}
+inline const ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats& ClientStats::window_stats() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.ClientStats.window_stats)
+  return _internal_window_stats();
+}
+inline void ClientStats::unsafe_arena_set_allocated_window_stats(
+    ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* window_stats) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(window_stats_);
+  }
+  window_stats_ = window_stats;
+  if (window_stats) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:google.cloud.bigquery.storage.v1.ClientStats.window_stats)
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* ClientStats::release_window_stats() {
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* temp = window_stats_;
+  window_stats_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* ClientStats::unsafe_arena_release_window_stats() {
+  // @@protoc_insertion_point(field_release:google.cloud.bigquery.storage.v1.ClientStats.window_stats)
+  
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* temp = window_stats_;
+  window_stats_ = nullptr;
+  return temp;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* ClientStats::_internal_mutable_window_stats() {
+  
+  if (window_stats_ == nullptr) {
+    auto* p = CreateMaybeMessage<::google::cloud::bigquery::storage::v1::ClientStats_WindowStats>(GetArenaForAllocation());
+    window_stats_ = p;
+  }
+  return window_stats_;
+}
+inline ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* ClientStats::mutable_window_stats() {
+  ::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* _msg = _internal_mutable_window_stats();
+  // @@protoc_insertion_point(field_mutable:google.cloud.bigquery.storage.v1.ClientStats.window_stats)
+  return _msg;
+}
+inline void ClientStats::set_allocated_window_stats(::google::cloud::bigquery::storage::v1::ClientStats_WindowStats* window_stats) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete window_stats_;
+  }
+  if (window_stats) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<::google::cloud::bigquery::storage::v1::ClientStats_WindowStats>::GetOwningArena(window_stats);
+    if (message_arena != submessage_arena) {
+      window_stats = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, window_stats, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  window_stats_ = window_stats;
+  // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.ClientStats.window_stats)
+}
+
 #ifdef __GNUC__
   # pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

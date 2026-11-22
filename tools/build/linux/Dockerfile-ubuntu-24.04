@@ -1,6 +1,6 @@
 # -*- Dockerfile -*-
 
-FROM debian:10
+FROM ubuntu:24.04
 
 # -------------------------------------------------------------------------
 # This is going to use P3M on x86_64
@@ -13,7 +13,7 @@ RUN echo "deb http://rig.r-pkg.org/deb rig main" > \
     rig add release
 
 # -------------------------------------------------------------------------
-# Only copy DESCRIPTION, so Docker can cache the dependency install
+# Only copy DESCRIPTION first, so Docker can cache the dependency install
 RUN mkdir /root/bigrquerystorage
 COPY DESCRIPTION /root/bigrquerystorage/
 WORKDIR /root/bigrquerystorage
@@ -22,14 +22,8 @@ RUN R -q -e 'pak::local_install_deps(upgrade = FALSE)'
 
 # -------------------------------------------------------------------------
 # FIXME: We don't need this once grpc is in the system requirements db
-RUN echo "deb https://deb.debian.org/debian buster-backports main" >> \
-    /etc/apt/sources.list.d/backports.list && \
-    apt-get update
-RUN apt-get update && \
-    apt-get install -y 'libgrpc\+\+-dev'/buster-backports \
-                       protobuf-compiler-grpc/buster-backports \
-                       libprotobuf-dev/buster-backports \
-                       protobuf-compiler/buster-backports pkg-config
+RUN apt-get install -y libgrpc++-dev libprotobuf-dev protobuf-compiler-grpc \
+                       libzstd-dev liblz4-dev pkg-config
 
 # -------------------------------------------------------------------------
 # Call R CMD build first, so we get rid of Makevars, .o, .so, etc.

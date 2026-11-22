@@ -118,7 +118,8 @@ struct CppSettingsDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CppSettingsDefaultTypeInternal _CppSettings_default_instance_;
 constexpr PhpSettings::PhpSettings(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : common_(nullptr){}
+  : library_package_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , common_(nullptr){}
 struct PhpSettingsDefaultTypeInternal {
   constexpr PhpSettingsDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -131,7 +132,8 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PhpSettingsDefaultTypeInternal 
 constexpr PythonSettings_ExperimentalFeatures::PythonSettings_ExperimentalFeatures(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : rest_async_io_enabled_(false)
-  , protobuf_pythonic_types_enabled_(false){}
+  , protobuf_pythonic_types_enabled_(false)
+  , unversioned_package_disabled_(false){}
 struct PythonSettings_ExperimentalFeaturesDefaultTypeInternal {
   constexpr PythonSettings_ExperimentalFeaturesDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -260,7 +262,8 @@ constexpr MethodSettings::MethodSettings(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : auto_populated_fields_()
   , selector_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
-  , long_running_(nullptr){}
+  , long_running_(nullptr)
+  , batching_(nullptr){}
 struct MethodSettingsDefaultTypeInternal {
   constexpr MethodSettingsDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -272,7 +275,8 @@ struct MethodSettingsDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT MethodSettingsDefaultTypeInternal _MethodSettings_default_instance_;
 constexpr SelectiveGapicGeneration::SelectiveGapicGeneration(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : methods_(){}
+  : methods_()
+  , generate_omitted_as_internal_(false){}
 struct SelectiveGapicGenerationDefaultTypeInternal {
   constexpr SelectiveGapicGenerationDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -282,10 +286,57 @@ struct SelectiveGapicGenerationDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT SelectiveGapicGenerationDefaultTypeInternal _SelectiveGapicGeneration_default_instance_;
+constexpr BatchingConfigProto::BatchingConfigProto(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : thresholds_(nullptr)
+  , batch_descriptor_(nullptr){}
+struct BatchingConfigProtoDefaultTypeInternal {
+  constexpr BatchingConfigProtoDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~BatchingConfigProtoDefaultTypeInternal() {}
+  union {
+    BatchingConfigProto _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT BatchingConfigProtoDefaultTypeInternal _BatchingConfigProto_default_instance_;
+constexpr BatchingSettingsProto::BatchingSettingsProto(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : delay_threshold_(nullptr)
+  , request_byte_threshold_(int64_t{0})
+  , element_count_threshold_(0)
+  , element_count_limit_(0)
+  , request_byte_limit_(0)
+  , flow_control_element_limit_(0)
+  , flow_control_byte_limit_(0)
+  , flow_control_limit_exceeded_behavior_(0)
+{}
+struct BatchingSettingsProtoDefaultTypeInternal {
+  constexpr BatchingSettingsProtoDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~BatchingSettingsProtoDefaultTypeInternal() {}
+  union {
+    BatchingSettingsProto _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT BatchingSettingsProtoDefaultTypeInternal _BatchingSettingsProto_default_instance_;
+constexpr BatchingDescriptorProto::BatchingDescriptorProto(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : discriminator_fields_()
+  , batched_field_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , subresponse_field_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string){}
+struct BatchingDescriptorProtoDefaultTypeInternal {
+  constexpr BatchingDescriptorProtoDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~BatchingDescriptorProtoDefaultTypeInternal() {}
+  union {
+    BatchingDescriptorProto _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT BatchingDescriptorProtoDefaultTypeInternal _BatchingDescriptorProto_default_instance_;
 }  // namespace api
 }  // namespace google
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_google_2fapi_2fclient_2eproto[19];
-static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_google_2fapi_2fclient_2eproto[2];
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_google_2fapi_2fclient_2eproto[22];
+static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_google_2fapi_2fclient_2eproto[3];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_google_2fapi_2fclient_2eproto = nullptr;
 
 const uint32_t TableStruct_google_2fapi_2fclient_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -365,6 +416,7 @@ const uint32_t TableStruct_google_2fapi_2fclient_2eproto::offsets[] PROTOBUF_SEC
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::google::api::PhpSettings, common_),
+  PROTOBUF_FIELD_OFFSET(::google::api::PhpSettings, library_package_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::google::api::PythonSettings_ExperimentalFeatures, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -373,6 +425,7 @@ const uint32_t TableStruct_google_2fapi_2fclient_2eproto::offsets[] PROTOBUF_SEC
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::google::api::PythonSettings_ExperimentalFeatures, rest_async_io_enabled_),
   PROTOBUF_FIELD_OFFSET(::google::api::PythonSettings_ExperimentalFeatures, protobuf_pythonic_types_enabled_),
+  PROTOBUF_FIELD_OFFSET(::google::api::PythonSettings_ExperimentalFeatures, unversioned_package_disabled_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::google::api::PythonSettings, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -464,6 +517,7 @@ const uint32_t TableStruct_google_2fapi_2fclient_2eproto::offsets[] PROTOBUF_SEC
   PROTOBUF_FIELD_OFFSET(::google::api::MethodSettings, selector_),
   PROTOBUF_FIELD_OFFSET(::google::api::MethodSettings, long_running_),
   PROTOBUF_FIELD_OFFSET(::google::api::MethodSettings, auto_populated_fields_),
+  PROTOBUF_FIELD_OFFSET(::google::api::MethodSettings, batching_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::google::api::SelectiveGapicGeneration, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -471,6 +525,38 @@ const uint32_t TableStruct_google_2fapi_2fclient_2eproto::offsets[] PROTOBUF_SEC
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::google::api::SelectiveGapicGeneration, methods_),
+  PROTOBUF_FIELD_OFFSET(::google::api::SelectiveGapicGeneration, generate_omitted_as_internal_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingConfigProto, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingConfigProto, thresholds_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingConfigProto, batch_descriptor_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, element_count_threshold_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, request_byte_threshold_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, delay_threshold_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, element_count_limit_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, request_byte_limit_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, flow_control_element_limit_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, flow_control_byte_limit_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingSettingsProto, flow_control_limit_exceeded_behavior_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingDescriptorProto, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingDescriptorProto, batched_field_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingDescriptorProto, discriminator_fields_),
+  PROTOBUF_FIELD_OFFSET(::google::api::BatchingDescriptorProto, subresponse_field_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::google::api::CommonLanguageSettings)},
@@ -480,18 +566,21 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 53, -1, -1, sizeof(::google::api::JavaSettings)},
   { 62, -1, -1, sizeof(::google::api::CppSettings)},
   { 69, -1, -1, sizeof(::google::api::PhpSettings)},
-  { 76, -1, -1, sizeof(::google::api::PythonSettings_ExperimentalFeatures)},
-  { 84, -1, -1, sizeof(::google::api::PythonSettings)},
-  { 92, -1, -1, sizeof(::google::api::NodeSettings)},
-  { 99, 107, -1, sizeof(::google::api::DotnetSettings_RenamedServicesEntry_DoNotUse)},
-  { 109, 117, -1, sizeof(::google::api::DotnetSettings_RenamedResourcesEntry_DoNotUse)},
-  { 119, -1, -1, sizeof(::google::api::DotnetSettings)},
-  { 131, -1, -1, sizeof(::google::api::RubySettings)},
-  { 138, 146, -1, sizeof(::google::api::GoSettings_RenamedServicesEntry_DoNotUse)},
-  { 148, -1, -1, sizeof(::google::api::GoSettings)},
-  { 156, -1, -1, sizeof(::google::api::MethodSettings_LongRunning)},
-  { 166, -1, -1, sizeof(::google::api::MethodSettings)},
-  { 175, -1, -1, sizeof(::google::api::SelectiveGapicGeneration)},
+  { 77, -1, -1, sizeof(::google::api::PythonSettings_ExperimentalFeatures)},
+  { 86, -1, -1, sizeof(::google::api::PythonSettings)},
+  { 94, -1, -1, sizeof(::google::api::NodeSettings)},
+  { 101, 109, -1, sizeof(::google::api::DotnetSettings_RenamedServicesEntry_DoNotUse)},
+  { 111, 119, -1, sizeof(::google::api::DotnetSettings_RenamedResourcesEntry_DoNotUse)},
+  { 121, -1, -1, sizeof(::google::api::DotnetSettings)},
+  { 133, -1, -1, sizeof(::google::api::RubySettings)},
+  { 140, 148, -1, sizeof(::google::api::GoSettings_RenamedServicesEntry_DoNotUse)},
+  { 150, -1, -1, sizeof(::google::api::GoSettings)},
+  { 158, -1, -1, sizeof(::google::api::MethodSettings_LongRunning)},
+  { 168, -1, -1, sizeof(::google::api::MethodSettings)},
+  { 178, -1, -1, sizeof(::google::api::SelectiveGapicGeneration)},
+  { 186, -1, -1, sizeof(::google::api::BatchingConfigProto)},
+  { 194, -1, -1, sizeof(::google::api::BatchingSettingsProto)},
+  { 208, -1, -1, sizeof(::google::api::BatchingDescriptorProto)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -514,6 +603,9 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_MethodSettings_LongRunning_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_MethodSettings_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_SelectiveGapicGeneration_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_BatchingConfigProto_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_BatchingSettingsProto_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::google::api::_BatchingDescriptorProto_default_instance_),
 };
 
 const char descriptor_table_protodef_google_2fapi_2fclient_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -556,58 +648,80 @@ const char descriptor_table_protodef_google_2fapi_2fclient_2eproto[] PROTOBUF_SE
   "ServiceClassNamesEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v"
   "alue\030\002 \001(\t:\0028\001\"A\n\013CppSettings\0222\n\006common\030"
   "\001 \001(\0132\".google.api.CommonLanguageSetting"
-  "s\"A\n\013PhpSettings\0222\n\006common\030\001 \001(\0132\".googl"
-  "e.api.CommonLanguageSettings\"\364\001\n\016PythonS"
-  "ettings\0222\n\006common\030\001 \001(\0132\".google.api.Com"
-  "monLanguageSettings\022N\n\025experimental_feat"
-  "ures\030\002 \001(\0132/.google.api.PythonSettings.E"
-  "xperimentalFeatures\032^\n\024ExperimentalFeatu"
-  "res\022\035\n\025rest_async_io_enabled\030\001 \001(\010\022\'\n\037pr"
-  "otobuf_pythonic_types_enabled\030\002 \001(\010\"B\n\014N"
-  "odeSettings\0222\n\006common\030\001 \001(\0132\".google.api"
-  ".CommonLanguageSettings\"\252\003\n\016DotnetSettin"
-  "gs\0222\n\006common\030\001 \001(\0132\".google.api.CommonLa"
-  "nguageSettings\022I\n\020renamed_services\030\002 \003(\013"
-  "2/.google.api.DotnetSettings.RenamedServ"
-  "icesEntry\022K\n\021renamed_resources\030\003 \003(\01320.g"
-  "oogle.api.DotnetSettings.RenamedResource"
-  "sEntry\022\031\n\021ignored_resources\030\004 \003(\t\022 \n\030for"
-  "ced_namespace_aliases\030\005 \003(\t\022\036\n\026handwritt"
-  "en_signatures\030\006 \003(\t\0326\n\024RenamedServicesEn"
-  "try\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n\025R"
-  "enamedResourcesEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005val"
-  "ue\030\002 \001(\t:\0028\001\"B\n\014RubySettings\0222\n\006common\030\001"
-  " \001(\0132\".google.api.CommonLanguageSettings"
-  "\"\277\001\n\nGoSettings\0222\n\006common\030\001 \001(\0132\".google"
-  ".api.CommonLanguageSettings\022E\n\020renamed_s"
-  "ervices\030\002 \003(\0132+.google.api.GoSettings.Re"
-  "namedServicesEntry\0326\n\024RenamedServicesEnt"
-  "ry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\317\002\n\016M"
-  "ethodSettings\022\020\n\010selector\030\001 \001(\t\022<\n\014long_"
-  "running\030\002 \001(\0132&.google.api.MethodSetting"
-  "s.LongRunning\022\035\n\025auto_populated_fields\030\003"
-  " \003(\t\032\315\001\n\013LongRunning\0225\n\022initial_poll_del"
-  "ay\030\001 \001(\0132\031.google.protobuf.Duration\022\035\n\025p"
-  "oll_delay_multiplier\030\002 \001(\002\0221\n\016max_poll_d"
-  "elay\030\003 \001(\0132\031.google.protobuf.Duration\0225\n"
-  "\022total_poll_timeout\030\004 \001(\0132\031.google.proto"
-  "buf.Duration\"+\n\030SelectiveGapicGeneration"
-  "\022\017\n\007methods\030\001 \003(\t*\243\001\n\031ClientLibraryOrgan"
-  "ization\022+\n\'CLIENT_LIBRARY_ORGANIZATION_U"
-  "NSPECIFIED\020\000\022\t\n\005CLOUD\020\001\022\007\n\003ADS\020\002\022\n\n\006PHOT"
-  "OS\020\003\022\017\n\013STREET_VIEW\020\004\022\014\n\010SHOPPING\020\005\022\007\n\003G"
-  "EO\020\006\022\021\n\rGENERATIVE_AI\020\007*g\n\030ClientLibrary"
-  "Destination\022*\n&CLIENT_LIBRARY_DESTINATIO"
-  "N_UNSPECIFIED\020\000\022\n\n\006GITHUB\020\n\022\023\n\017PACKAGE_M"
-  "ANAGER\020\024:9\n\020method_signature\022\036.google.pr"
-  "otobuf.MethodOptions\030\233\010 \003(\t:6\n\014default_h"
-  "ost\022\037.google.protobuf.ServiceOptions\030\231\010 "
-  "\001(\t:6\n\014oauth_scopes\022\037.google.protobuf.Se"
-  "rviceOptions\030\232\010 \001(\t:8\n\013api_version\022\037.goo"
-  "gle.protobuf.ServiceOptions\030\301\272\253\372\001 \001(\tBi\n"
-  "\016com.google.apiB\013ClientProtoP\001ZAgoogle.g"
-  "olang.org/genproto/googleapis/api/annota"
-  "tions;annotations\242\002\004GAPIb\006proto3"
+  "s\"Z\n\013PhpSettings\0222\n\006common\030\001 \001(\0132\".googl"
+  "e.api.CommonLanguageSettings\022\027\n\017library_"
+  "package\030\002 \001(\t\"\233\002\n\016PythonSettings\0222\n\006comm"
+  "on\030\001 \001(\0132\".google.api.CommonLanguageSett"
+  "ings\022N\n\025experimental_features\030\002 \001(\0132/.go"
+  "ogle.api.PythonSettings.ExperimentalFeat"
+  "ures\032\204\001\n\024ExperimentalFeatures\022\035\n\025rest_as"
+  "ync_io_enabled\030\001 \001(\010\022\'\n\037protobuf_pythoni"
+  "c_types_enabled\030\002 \001(\010\022$\n\034unversioned_pac"
+  "kage_disabled\030\003 \001(\010\"B\n\014NodeSettings\0222\n\006c"
+  "ommon\030\001 \001(\0132\".google.api.CommonLanguageS"
+  "ettings\"\252\003\n\016DotnetSettings\0222\n\006common\030\001 \001"
+  "(\0132\".google.api.CommonLanguageSettings\022I"
+  "\n\020renamed_services\030\002 \003(\0132/.google.api.Do"
+  "tnetSettings.RenamedServicesEntry\022K\n\021ren"
+  "amed_resources\030\003 \003(\01320.google.api.Dotnet"
+  "Settings.RenamedResourcesEntry\022\031\n\021ignore"
+  "d_resources\030\004 \003(\t\022 \n\030forced_namespace_al"
+  "iases\030\005 \003(\t\022\036\n\026handwritten_signatures\030\006 "
+  "\003(\t\0326\n\024RenamedServicesEntry\022\013\n\003key\030\001 \001(\t"
+  "\022\r\n\005value\030\002 \001(\t:\0028\001\0327\n\025RenamedResourcesE"
+  "ntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"B\n\014"
+  "RubySettings\0222\n\006common\030\001 \001(\0132\".google.ap"
+  "i.CommonLanguageSettings\"\277\001\n\nGoSettings\022"
+  "2\n\006common\030\001 \001(\0132\".google.api.CommonLangu"
+  "ageSettings\022E\n\020renamed_services\030\002 \003(\0132+."
+  "google.api.GoSettings.RenamedServicesEnt"
+  "ry\0326\n\024RenamedServicesEntry\022\013\n\003key\030\001 \001(\t\022"
+  "\r\n\005value\030\002 \001(\t:\0028\001\"\202\003\n\016MethodSettings\022\020\n"
+  "\010selector\030\001 \001(\t\022<\n\014long_running\030\002 \001(\0132&."
+  "google.api.MethodSettings.LongRunning\022\035\n"
+  "\025auto_populated_fields\030\003 \003(\t\0221\n\010batching"
+  "\030\004 \001(\0132\037.google.api.BatchingConfigProto\032"
+  "\315\001\n\013LongRunning\0225\n\022initial_poll_delay\030\001 "
+  "\001(\0132\031.google.protobuf.Duration\022\035\n\025poll_d"
+  "elay_multiplier\030\002 \001(\002\0221\n\016max_poll_delay\030"
+  "\003 \001(\0132\031.google.protobuf.Duration\0225\n\022tota"
+  "l_poll_timeout\030\004 \001(\0132\031.google.protobuf.D"
+  "uration\"Q\n\030SelectiveGapicGeneration\022\017\n\007m"
+  "ethods\030\001 \003(\t\022$\n\034generate_omitted_as_inte"
+  "rnal\030\002 \001(\010\"\213\001\n\023BatchingConfigProto\0225\n\nth"
+  "resholds\030\001 \001(\0132!.google.api.BatchingSett"
+  "ingsProto\022=\n\020batch_descriptor\030\002 \001(\0132#.go"
+  "ogle.api.BatchingDescriptorProto\"\353\002\n\025Bat"
+  "chingSettingsProto\022\037\n\027element_count_thre"
+  "shold\030\001 \001(\005\022\036\n\026request_byte_threshold\030\002 "
+  "\001(\003\0222\n\017delay_threshold\030\003 \001(\0132\031.google.pr"
+  "otobuf.Duration\022\033\n\023element_count_limit\030\004"
+  " \001(\005\022\032\n\022request_byte_limit\030\005 \001(\005\022\"\n\032flow"
+  "_control_element_limit\030\006 \001(\005\022\037\n\027flow_con"
+  "trol_byte_limit\030\007 \001(\005\022_\n$flow_control_li"
+  "mit_exceeded_behavior\030\010 \001(\01621.google.api"
+  ".FlowControlLimitExceededBehaviorProto\"i"
+  "\n\027BatchingDescriptorProto\022\025\n\rbatched_fie"
+  "ld\030\001 \001(\t\022\034\n\024discriminator_fields\030\002 \003(\t\022\031"
+  "\n\021subresponse_field\030\003 \001(\t*\243\001\n\031ClientLibr"
+  "aryOrganization\022+\n\'CLIENT_LIBRARY_ORGANI"
+  "ZATION_UNSPECIFIED\020\000\022\t\n\005CLOUD\020\001\022\007\n\003ADS\020\002"
+  "\022\n\n\006PHOTOS\020\003\022\017\n\013STREET_VIEW\020\004\022\014\n\010SHOPPIN"
+  "G\020\005\022\007\n\003GEO\020\006\022\021\n\rGENERATIVE_AI\020\007*g\n\030Clien"
+  "tLibraryDestination\022*\n&CLIENT_LIBRARY_DE"
+  "STINATION_UNSPECIFIED\020\000\022\n\n\006GITHUB\020\n\022\023\n\017P"
+  "ACKAGE_MANAGER\020\024*g\n%FlowControlLimitExce"
+  "ededBehaviorProto\022\022\n\016UNSET_BEHAVIOR\020\000\022\023\n"
+  "\017THROW_EXCEPTION\020\001\022\t\n\005BLOCK\020\002\022\n\n\006IGNORE\020"
+  "\003:9\n\020method_signature\022\036.google.protobuf."
+  "MethodOptions\030\233\010 \003(\t:6\n\014default_host\022\037.g"
+  "oogle.protobuf.ServiceOptions\030\231\010 \001(\t:6\n\014"
+  "oauth_scopes\022\037.google.protobuf.ServiceOp"
+  "tions\030\232\010 \001(\t:8\n\013api_version\022\037.google.pro"
+  "tobuf.ServiceOptions\030\301\272\253\372\001 \001(\tBi\n\016com.go"
+  "ogle.apiB\013ClientProtoP\001ZAgoogle.golang.o"
+  "rg/genproto/googleapis/api/annotations;a"
+  "nnotations\242\002\004GAPIb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_google_2fapi_2fclient_2eproto_deps[3] = {
   &::descriptor_table_google_2fapi_2flaunch_5fstage_2eproto,
@@ -616,8 +730,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_google_2fapi_2fclient_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_google_2fapi_2fclient_2eproto = {
-  false, false, 3632, descriptor_table_protodef_google_2fapi_2fclient_2eproto, "google/api/client.proto", 
-  &descriptor_table_google_2fapi_2fclient_2eproto_once, descriptor_table_google_2fapi_2fclient_2eproto_deps, 3, 19,
+  false, false, 4505, descriptor_table_protodef_google_2fapi_2fclient_2eproto, "google/api/client.proto", 
+  &descriptor_table_google_2fapi_2fclient_2eproto_once, descriptor_table_google_2fapi_2fclient_2eproto_deps, 3, 22,
   schemas, file_default_instances, TableStruct_google_2fapi_2fclient_2eproto::offsets,
   file_level_metadata_google_2fapi_2fclient_2eproto, file_level_enum_descriptors_google_2fapi_2fclient_2eproto, file_level_service_descriptors_google_2fapi_2fclient_2eproto,
 };
@@ -658,6 +772,22 @@ bool ClientLibraryDestination_IsValid(int value) {
     case 0:
     case 10:
     case 20:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FlowControlLimitExceededBehaviorProto_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_google_2fapi_2fclient_2eproto);
+  return file_level_enum_descriptors_google_2fapi_2fclient_2eproto[2];
+}
+bool FlowControlLimitExceededBehaviorProto_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
       return true;
     default:
       return false;
@@ -2734,6 +2864,14 @@ PhpSettings::PhpSettings(::PROTOBUF_NAMESPACE_ID::Arena* arena,
 PhpSettings::PhpSettings(const PhpSettings& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  library_package_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    library_package_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_library_package().empty()) {
+    library_package_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_library_package(), 
+      GetArenaForAllocation());
+  }
   if (from._internal_has_common()) {
     common_ = new ::google::api::CommonLanguageSettings(*from.common_);
   } else {
@@ -2743,6 +2881,10 @@ PhpSettings::PhpSettings(const PhpSettings& from)
 }
 
 inline void PhpSettings::SharedCtor() {
+library_package_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  library_package_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 common_ = nullptr;
 }
 
@@ -2755,6 +2897,7 @@ PhpSettings::~PhpSettings() {
 
 inline void PhpSettings::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  library_package_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete common_;
 }
 
@@ -2774,6 +2917,7 @@ void PhpSettings::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  library_package_.ClearToEmpty();
   if (GetArenaForAllocation() == nullptr && common_ != nullptr) {
     delete common_;
   }
@@ -2791,6 +2935,16 @@ const char* PhpSettings::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
           ptr = ctx->ParseMessage(_internal_mutable_common(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string library_package = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_library_package();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "google.api.PhpSettings.library_package"));
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -2832,6 +2986,16 @@ uint8_t* PhpSettings::_InternalSerialize(
         1, _Internal::common(this), target, stream);
   }
 
+  // string library_package = 2;
+  if (!this->_internal_library_package().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_library_package().data(), static_cast<int>(this->_internal_library_package().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "google.api.PhpSettings.library_package");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_library_package(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2847,6 +3011,13 @@ size_t PhpSettings::ByteSizeLong() const {
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
+
+  // string library_package = 2;
+  if (!this->_internal_library_package().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_library_package());
+  }
 
   // .google.api.CommonLanguageSettings common = 1;
   if (this->_internal_has_common()) {
@@ -2877,6 +3048,9 @@ void PhpSettings::MergeFrom(const PhpSettings& from) {
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  if (!from._internal_library_package().empty()) {
+    _internal_set_library_package(from._internal_library_package());
+  }
   if (from._internal_has_common()) {
     _internal_mutable_common()->::google::api::CommonLanguageSettings::MergeFrom(from._internal_common());
   }
@@ -2896,7 +3070,14 @@ bool PhpSettings::IsInitialized() const {
 
 void PhpSettings::InternalSwap(PhpSettings* other) {
   using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      &library_package_, lhs_arena,
+      &other->library_package_, rhs_arena
+  );
   swap(common_, other->common_);
 }
 
@@ -2925,16 +3106,16 @@ PythonSettings_ExperimentalFeatures::PythonSettings_ExperimentalFeatures(const P
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&rest_async_io_enabled_, &from.rest_async_io_enabled_,
-    static_cast<size_t>(reinterpret_cast<char*>(&protobuf_pythonic_types_enabled_) -
-    reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(protobuf_pythonic_types_enabled_));
+    static_cast<size_t>(reinterpret_cast<char*>(&unversioned_package_disabled_) -
+    reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(unversioned_package_disabled_));
   // @@protoc_insertion_point(copy_constructor:google.api.PythonSettings.ExperimentalFeatures)
 }
 
 inline void PythonSettings_ExperimentalFeatures::SharedCtor() {
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&rest_async_io_enabled_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&protobuf_pythonic_types_enabled_) -
-    reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(protobuf_pythonic_types_enabled_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&unversioned_package_disabled_) -
+    reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(unversioned_package_disabled_));
 }
 
 PythonSettings_ExperimentalFeatures::~PythonSettings_ExperimentalFeatures() {
@@ -2965,8 +3146,8 @@ void PythonSettings_ExperimentalFeatures::Clear() {
   (void) cached_has_bits;
 
   ::memset(&rest_async_io_enabled_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&protobuf_pythonic_types_enabled_) -
-      reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(protobuf_pythonic_types_enabled_));
+      reinterpret_cast<char*>(&unversioned_package_disabled_) -
+      reinterpret_cast<char*>(&rest_async_io_enabled_)) + sizeof(unversioned_package_disabled_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -2988,6 +3169,14 @@ const char* PythonSettings_ExperimentalFeatures::_InternalParse(const char* ptr,
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
           protobuf_pythonic_types_enabled_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool unversioned_package_disabled = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          unversioned_package_disabled_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -3033,6 +3222,12 @@ uint8_t* PythonSettings_ExperimentalFeatures::_InternalSerialize(
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(2, this->_internal_protobuf_pythonic_types_enabled(), target);
   }
 
+  // bool unversioned_package_disabled = 3;
+  if (this->_internal_unversioned_package_disabled() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(3, this->_internal_unversioned_package_disabled(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -3056,6 +3251,11 @@ size_t PythonSettings_ExperimentalFeatures::ByteSizeLong() const {
 
   // bool protobuf_pythonic_types_enabled = 2;
   if (this->_internal_protobuf_pythonic_types_enabled() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool unversioned_package_disabled = 3;
+  if (this->_internal_unversioned_package_disabled() != 0) {
     total_size += 1 + 1;
   }
 
@@ -3087,6 +3287,9 @@ void PythonSettings_ExperimentalFeatures::MergeFrom(const PythonSettings_Experim
   if (from._internal_protobuf_pythonic_types_enabled() != 0) {
     _internal_set_protobuf_pythonic_types_enabled(from._internal_protobuf_pythonic_types_enabled());
   }
+  if (from._internal_unversioned_package_disabled() != 0) {
+    _internal_set_unversioned_package_disabled(from._internal_unversioned_package_disabled());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -3105,8 +3308,8 @@ void PythonSettings_ExperimentalFeatures::InternalSwap(PythonSettings_Experiment
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(PythonSettings_ExperimentalFeatures, protobuf_pythonic_types_enabled_)
-      + sizeof(PythonSettings_ExperimentalFeatures::protobuf_pythonic_types_enabled_)
+      PROTOBUF_FIELD_OFFSET(PythonSettings_ExperimentalFeatures, unversioned_package_disabled_)
+      + sizeof(PythonSettings_ExperimentalFeatures::unversioned_package_disabled_)
       - PROTOBUF_FIELD_OFFSET(PythonSettings_ExperimentalFeatures, rest_async_io_enabled_)>(
           reinterpret_cast<char*>(&rest_async_io_enabled_),
           reinterpret_cast<char*>(&other->rest_async_io_enabled_));
@@ -4870,11 +5073,16 @@ void MethodSettings_LongRunning::InternalSwap(MethodSettings_LongRunning* other)
 class MethodSettings::_Internal {
  public:
   static const ::google::api::MethodSettings_LongRunning& long_running(const MethodSettings* msg);
+  static const ::google::api::BatchingConfigProto& batching(const MethodSettings* msg);
 };
 
 const ::google::api::MethodSettings_LongRunning&
 MethodSettings::_Internal::long_running(const MethodSettings* msg) {
   return *msg->long_running_;
+}
+const ::google::api::BatchingConfigProto&
+MethodSettings::_Internal::batching(const MethodSettings* msg) {
+  return *msg->batching_;
 }
 MethodSettings::MethodSettings(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -4903,6 +5111,11 @@ MethodSettings::MethodSettings(const MethodSettings& from)
   } else {
     long_running_ = nullptr;
   }
+  if (from._internal_has_batching()) {
+    batching_ = new ::google::api::BatchingConfigProto(*from.batching_);
+  } else {
+    batching_ = nullptr;
+  }
   // @@protoc_insertion_point(copy_constructor:google.api.MethodSettings)
 }
 
@@ -4911,7 +5124,10 @@ selector_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlr
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
   selector_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-long_running_ = nullptr;
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&long_running_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&batching_) -
+    reinterpret_cast<char*>(&long_running_)) + sizeof(batching_));
 }
 
 MethodSettings::~MethodSettings() {
@@ -4925,6 +5141,7 @@ inline void MethodSettings::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   selector_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete long_running_;
+  if (this != internal_default_instance()) delete batching_;
 }
 
 void MethodSettings::ArenaDtor(void* object) {
@@ -4949,6 +5166,10 @@ void MethodSettings::Clear() {
     delete long_running_;
   }
   long_running_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && batching_ != nullptr) {
+    delete batching_;
+  }
+  batching_ = nullptr;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -4988,6 +5209,14 @@ const char* MethodSettings::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<26>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.api.BatchingConfigProto batching = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr = ctx->ParseMessage(_internal_mutable_batching(), ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -5048,6 +5277,14 @@ uint8_t* MethodSettings::_InternalSerialize(
     target = stream->WriteString(3, s, target);
   }
 
+  // .google.api.BatchingConfigProto batching = 4;
+  if (this->_internal_has_batching()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        4, _Internal::batching(this), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -5086,6 +5323,13 @@ size_t MethodSettings::ByteSizeLong() const {
         *long_running_);
   }
 
+  // .google.api.BatchingConfigProto batching = 4;
+  if (this->_internal_has_batching()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *batching_);
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
 }
 
@@ -5115,6 +5359,9 @@ void MethodSettings::MergeFrom(const MethodSettings& from) {
   if (from._internal_has_long_running()) {
     _internal_mutable_long_running()->::google::api::MethodSettings_LongRunning::MergeFrom(from._internal_long_running());
   }
+  if (from._internal_has_batching()) {
+    _internal_mutable_batching()->::google::api::BatchingConfigProto::MergeFrom(from._internal_batching());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -5140,7 +5387,12 @@ void MethodSettings::InternalSwap(MethodSettings* other) {
       &selector_, lhs_arena,
       &other->selector_, rhs_arena
   );
-  swap(long_running_, other->long_running_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(MethodSettings, batching_)
+      + sizeof(MethodSettings::batching_)
+      - PROTOBUF_FIELD_OFFSET(MethodSettings, long_running_)>(
+          reinterpret_cast<char*>(&long_running_),
+          reinterpret_cast<char*>(&other->long_running_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata MethodSettings::GetMetadata() const {
@@ -5169,10 +5421,12 @@ SelectiveGapicGeneration::SelectiveGapicGeneration(const SelectiveGapicGeneratio
   : ::PROTOBUF_NAMESPACE_ID::Message(),
       methods_(from.methods_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  generate_omitted_as_internal_ = from.generate_omitted_as_internal_;
   // @@protoc_insertion_point(copy_constructor:google.api.SelectiveGapicGeneration)
 }
 
 inline void SelectiveGapicGeneration::SharedCtor() {
+generate_omitted_as_internal_ = false;
 }
 
 SelectiveGapicGeneration::~SelectiveGapicGeneration() {
@@ -5203,6 +5457,7 @@ void SelectiveGapicGeneration::Clear() {
   (void) cached_has_bits;
 
   methods_.Clear();
+  generate_omitted_as_internal_ = false;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -5224,6 +5479,14 @@ const char* SelectiveGapicGeneration::_InternalParse(const char* ptr, ::PROTOBUF
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool generate_omitted_as_internal = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          generate_omitted_as_internal_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -5266,6 +5529,12 @@ uint8_t* SelectiveGapicGeneration::_InternalSerialize(
     target = stream->WriteString(1, s, target);
   }
 
+  // bool generate_omitted_as_internal = 2;
+  if (this->_internal_generate_omitted_as_internal() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(2, this->_internal_generate_omitted_as_internal(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -5288,6 +5557,11 @@ size_t SelectiveGapicGeneration::ByteSizeLong() const {
   for (int i = 0, n = methods_.size(); i < n; i++) {
     total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
       methods_.Get(i));
+  }
+
+  // bool generate_omitted_as_internal = 2;
+  if (this->_internal_generate_omitted_as_internal() != 0) {
+    total_size += 1 + 1;
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
@@ -5313,6 +5587,9 @@ void SelectiveGapicGeneration::MergeFrom(const SelectiveGapicGeneration& from) {
   (void) cached_has_bits;
 
   methods_.MergeFrom(from.methods_);
+  if (from._internal_generate_omitted_as_internal() != 0) {
+    _internal_set_generate_omitted_as_internal(from._internal_generate_omitted_as_internal());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -5331,12 +5608,919 @@ void SelectiveGapicGeneration::InternalSwap(SelectiveGapicGeneration* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   methods_.InternalSwap(&other->methods_);
+  swap(generate_omitted_as_internal_, other->generate_omitted_as_internal_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SelectiveGapicGeneration::GetMetadata() const {
   return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
       &descriptor_table_google_2fapi_2fclient_2eproto_getter, &descriptor_table_google_2fapi_2fclient_2eproto_once,
       file_level_metadata_google_2fapi_2fclient_2eproto[18]);
+}
+
+// ===================================================================
+
+class BatchingConfigProto::_Internal {
+ public:
+  static const ::google::api::BatchingSettingsProto& thresholds(const BatchingConfigProto* msg);
+  static const ::google::api::BatchingDescriptorProto& batch_descriptor(const BatchingConfigProto* msg);
+};
+
+const ::google::api::BatchingSettingsProto&
+BatchingConfigProto::_Internal::thresholds(const BatchingConfigProto* msg) {
+  return *msg->thresholds_;
+}
+const ::google::api::BatchingDescriptorProto&
+BatchingConfigProto::_Internal::batch_descriptor(const BatchingConfigProto* msg) {
+  return *msg->batch_descriptor_;
+}
+BatchingConfigProto::BatchingConfigProto(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:google.api.BatchingConfigProto)
+}
+BatchingConfigProto::BatchingConfigProto(const BatchingConfigProto& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_thresholds()) {
+    thresholds_ = new ::google::api::BatchingSettingsProto(*from.thresholds_);
+  } else {
+    thresholds_ = nullptr;
+  }
+  if (from._internal_has_batch_descriptor()) {
+    batch_descriptor_ = new ::google::api::BatchingDescriptorProto(*from.batch_descriptor_);
+  } else {
+    batch_descriptor_ = nullptr;
+  }
+  // @@protoc_insertion_point(copy_constructor:google.api.BatchingConfigProto)
+}
+
+inline void BatchingConfigProto::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&thresholds_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&batch_descriptor_) -
+    reinterpret_cast<char*>(&thresholds_)) + sizeof(batch_descriptor_));
+}
+
+BatchingConfigProto::~BatchingConfigProto() {
+  // @@protoc_insertion_point(destructor:google.api.BatchingConfigProto)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void BatchingConfigProto::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete thresholds_;
+  if (this != internal_default_instance()) delete batch_descriptor_;
+}
+
+void BatchingConfigProto::ArenaDtor(void* object) {
+  BatchingConfigProto* _this = reinterpret_cast< BatchingConfigProto* >(object);
+  (void)_this;
+}
+void BatchingConfigProto::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void BatchingConfigProto::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void BatchingConfigProto::Clear() {
+// @@protoc_insertion_point(message_clear_start:google.api.BatchingConfigProto)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && thresholds_ != nullptr) {
+    delete thresholds_;
+  }
+  thresholds_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && batch_descriptor_ != nullptr) {
+    delete batch_descriptor_;
+  }
+  batch_descriptor_ = nullptr;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* BatchingConfigProto::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .google.api.BatchingSettingsProto thresholds = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr = ctx->ParseMessage(_internal_mutable_thresholds(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.api.BatchingDescriptorProto batch_descriptor = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_batch_descriptor(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* BatchingConfigProto::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:google.api.BatchingConfigProto)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .google.api.BatchingSettingsProto thresholds = 1;
+  if (this->_internal_has_thresholds()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        1, _Internal::thresholds(this), target, stream);
+  }
+
+  // .google.api.BatchingDescriptorProto batch_descriptor = 2;
+  if (this->_internal_has_batch_descriptor()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        2, _Internal::batch_descriptor(this), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:google.api.BatchingConfigProto)
+  return target;
+}
+
+size_t BatchingConfigProto::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:google.api.BatchingConfigProto)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .google.api.BatchingSettingsProto thresholds = 1;
+  if (this->_internal_has_thresholds()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *thresholds_);
+  }
+
+  // .google.api.BatchingDescriptorProto batch_descriptor = 2;
+  if (this->_internal_has_batch_descriptor()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *batch_descriptor_);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData BatchingConfigProto::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    BatchingConfigProto::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*BatchingConfigProto::GetClassData() const { return &_class_data_; }
+
+void BatchingConfigProto::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+  static_cast<BatchingConfigProto *>(to)->MergeFrom(
+      static_cast<const BatchingConfigProto &>(from));
+}
+
+
+void BatchingConfigProto::MergeFrom(const BatchingConfigProto& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:google.api.BatchingConfigProto)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_thresholds()) {
+    _internal_mutable_thresholds()->::google::api::BatchingSettingsProto::MergeFrom(from._internal_thresholds());
+  }
+  if (from._internal_has_batch_descriptor()) {
+    _internal_mutable_batch_descriptor()->::google::api::BatchingDescriptorProto::MergeFrom(from._internal_batch_descriptor());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void BatchingConfigProto::CopyFrom(const BatchingConfigProto& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:google.api.BatchingConfigProto)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BatchingConfigProto::IsInitialized() const {
+  return true;
+}
+
+void BatchingConfigProto::InternalSwap(BatchingConfigProto* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(BatchingConfigProto, batch_descriptor_)
+      + sizeof(BatchingConfigProto::batch_descriptor_)
+      - PROTOBUF_FIELD_OFFSET(BatchingConfigProto, thresholds_)>(
+          reinterpret_cast<char*>(&thresholds_),
+          reinterpret_cast<char*>(&other->thresholds_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata BatchingConfigProto::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_google_2fapi_2fclient_2eproto_getter, &descriptor_table_google_2fapi_2fclient_2eproto_once,
+      file_level_metadata_google_2fapi_2fclient_2eproto[19]);
+}
+
+// ===================================================================
+
+class BatchingSettingsProto::_Internal {
+ public:
+  static const ::PROTOBUF_NAMESPACE_ID::Duration& delay_threshold(const BatchingSettingsProto* msg);
+};
+
+const ::PROTOBUF_NAMESPACE_ID::Duration&
+BatchingSettingsProto::_Internal::delay_threshold(const BatchingSettingsProto* msg) {
+  return *msg->delay_threshold_;
+}
+void BatchingSettingsProto::clear_delay_threshold() {
+  if (GetArenaForAllocation() == nullptr && delay_threshold_ != nullptr) {
+    delete delay_threshold_;
+  }
+  delay_threshold_ = nullptr;
+}
+BatchingSettingsProto::BatchingSettingsProto(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:google.api.BatchingSettingsProto)
+}
+BatchingSettingsProto::BatchingSettingsProto(const BatchingSettingsProto& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_delay_threshold()) {
+    delay_threshold_ = new ::PROTOBUF_NAMESPACE_ID::Duration(*from.delay_threshold_);
+  } else {
+    delay_threshold_ = nullptr;
+  }
+  ::memcpy(&request_byte_threshold_, &from.request_byte_threshold_,
+    static_cast<size_t>(reinterpret_cast<char*>(&flow_control_limit_exceeded_behavior_) -
+    reinterpret_cast<char*>(&request_byte_threshold_)) + sizeof(flow_control_limit_exceeded_behavior_));
+  // @@protoc_insertion_point(copy_constructor:google.api.BatchingSettingsProto)
+}
+
+inline void BatchingSettingsProto::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&delay_threshold_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&flow_control_limit_exceeded_behavior_) -
+    reinterpret_cast<char*>(&delay_threshold_)) + sizeof(flow_control_limit_exceeded_behavior_));
+}
+
+BatchingSettingsProto::~BatchingSettingsProto() {
+  // @@protoc_insertion_point(destructor:google.api.BatchingSettingsProto)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void BatchingSettingsProto::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete delay_threshold_;
+}
+
+void BatchingSettingsProto::ArenaDtor(void* object) {
+  BatchingSettingsProto* _this = reinterpret_cast< BatchingSettingsProto* >(object);
+  (void)_this;
+}
+void BatchingSettingsProto::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void BatchingSettingsProto::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void BatchingSettingsProto::Clear() {
+// @@protoc_insertion_point(message_clear_start:google.api.BatchingSettingsProto)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && delay_threshold_ != nullptr) {
+    delete delay_threshold_;
+  }
+  delay_threshold_ = nullptr;
+  ::memset(&request_byte_threshold_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&flow_control_limit_exceeded_behavior_) -
+      reinterpret_cast<char*>(&request_byte_threshold_)) + sizeof(flow_control_limit_exceeded_behavior_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* BatchingSettingsProto::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // int32 element_count_threshold = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          element_count_threshold_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int64 request_byte_threshold = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          request_byte_threshold_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.protobuf.Duration delay_threshold = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_delay_threshold(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 element_count_limit = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          element_count_limit_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 request_byte_limit = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          request_byte_limit_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 flow_control_element_limit = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          flow_control_element_limit_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 flow_control_byte_limit = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 56)) {
+          flow_control_byte_limit_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.api.FlowControlLimitExceededBehaviorProto flow_control_limit_exceeded_behavior = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_flow_control_limit_exceeded_behavior(static_cast<::google::api::FlowControlLimitExceededBehaviorProto>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* BatchingSettingsProto::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:google.api.BatchingSettingsProto)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // int32 element_count_threshold = 1;
+  if (this->_internal_element_count_threshold() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(1, this->_internal_element_count_threshold(), target);
+  }
+
+  // int64 request_byte_threshold = 2;
+  if (this->_internal_request_byte_threshold() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt64ToArray(2, this->_internal_request_byte_threshold(), target);
+  }
+
+  // .google.protobuf.Duration delay_threshold = 3;
+  if (this->_internal_has_delay_threshold()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::delay_threshold(this), target, stream);
+  }
+
+  // int32 element_count_limit = 4;
+  if (this->_internal_element_count_limit() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(4, this->_internal_element_count_limit(), target);
+  }
+
+  // int32 request_byte_limit = 5;
+  if (this->_internal_request_byte_limit() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(5, this->_internal_request_byte_limit(), target);
+  }
+
+  // int32 flow_control_element_limit = 6;
+  if (this->_internal_flow_control_element_limit() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(6, this->_internal_flow_control_element_limit(), target);
+  }
+
+  // int32 flow_control_byte_limit = 7;
+  if (this->_internal_flow_control_byte_limit() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(7, this->_internal_flow_control_byte_limit(), target);
+  }
+
+  // .google.api.FlowControlLimitExceededBehaviorProto flow_control_limit_exceeded_behavior = 8;
+  if (this->_internal_flow_control_limit_exceeded_behavior() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteEnumToArray(
+      8, this->_internal_flow_control_limit_exceeded_behavior(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:google.api.BatchingSettingsProto)
+  return target;
+}
+
+size_t BatchingSettingsProto::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:google.api.BatchingSettingsProto)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .google.protobuf.Duration delay_threshold = 3;
+  if (this->_internal_has_delay_threshold()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *delay_threshold_);
+  }
+
+  // int64 request_byte_threshold = 2;
+  if (this->_internal_request_byte_threshold() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int64SizePlusOne(this->_internal_request_byte_threshold());
+  }
+
+  // int32 element_count_threshold = 1;
+  if (this->_internal_element_count_threshold() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_element_count_threshold());
+  }
+
+  // int32 element_count_limit = 4;
+  if (this->_internal_element_count_limit() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_element_count_limit());
+  }
+
+  // int32 request_byte_limit = 5;
+  if (this->_internal_request_byte_limit() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_request_byte_limit());
+  }
+
+  // int32 flow_control_element_limit = 6;
+  if (this->_internal_flow_control_element_limit() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_flow_control_element_limit());
+  }
+
+  // int32 flow_control_byte_limit = 7;
+  if (this->_internal_flow_control_byte_limit() != 0) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32SizePlusOne(this->_internal_flow_control_byte_limit());
+  }
+
+  // .google.api.FlowControlLimitExceededBehaviorProto flow_control_limit_exceeded_behavior = 8;
+  if (this->_internal_flow_control_limit_exceeded_behavior() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::EnumSize(this->_internal_flow_control_limit_exceeded_behavior());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData BatchingSettingsProto::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    BatchingSettingsProto::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*BatchingSettingsProto::GetClassData() const { return &_class_data_; }
+
+void BatchingSettingsProto::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+  static_cast<BatchingSettingsProto *>(to)->MergeFrom(
+      static_cast<const BatchingSettingsProto &>(from));
+}
+
+
+void BatchingSettingsProto::MergeFrom(const BatchingSettingsProto& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:google.api.BatchingSettingsProto)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_has_delay_threshold()) {
+    _internal_mutable_delay_threshold()->::PROTOBUF_NAMESPACE_ID::Duration::MergeFrom(from._internal_delay_threshold());
+  }
+  if (from._internal_request_byte_threshold() != 0) {
+    _internal_set_request_byte_threshold(from._internal_request_byte_threshold());
+  }
+  if (from._internal_element_count_threshold() != 0) {
+    _internal_set_element_count_threshold(from._internal_element_count_threshold());
+  }
+  if (from._internal_element_count_limit() != 0) {
+    _internal_set_element_count_limit(from._internal_element_count_limit());
+  }
+  if (from._internal_request_byte_limit() != 0) {
+    _internal_set_request_byte_limit(from._internal_request_byte_limit());
+  }
+  if (from._internal_flow_control_element_limit() != 0) {
+    _internal_set_flow_control_element_limit(from._internal_flow_control_element_limit());
+  }
+  if (from._internal_flow_control_byte_limit() != 0) {
+    _internal_set_flow_control_byte_limit(from._internal_flow_control_byte_limit());
+  }
+  if (from._internal_flow_control_limit_exceeded_behavior() != 0) {
+    _internal_set_flow_control_limit_exceeded_behavior(from._internal_flow_control_limit_exceeded_behavior());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void BatchingSettingsProto::CopyFrom(const BatchingSettingsProto& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:google.api.BatchingSettingsProto)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BatchingSettingsProto::IsInitialized() const {
+  return true;
+}
+
+void BatchingSettingsProto::InternalSwap(BatchingSettingsProto* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(BatchingSettingsProto, flow_control_limit_exceeded_behavior_)
+      + sizeof(BatchingSettingsProto::flow_control_limit_exceeded_behavior_)
+      - PROTOBUF_FIELD_OFFSET(BatchingSettingsProto, delay_threshold_)>(
+          reinterpret_cast<char*>(&delay_threshold_),
+          reinterpret_cast<char*>(&other->delay_threshold_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata BatchingSettingsProto::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_google_2fapi_2fclient_2eproto_getter, &descriptor_table_google_2fapi_2fclient_2eproto_once,
+      file_level_metadata_google_2fapi_2fclient_2eproto[20]);
+}
+
+// ===================================================================
+
+class BatchingDescriptorProto::_Internal {
+ public:
+};
+
+BatchingDescriptorProto::BatchingDescriptorProto(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned),
+  discriminator_fields_(arena) {
+  SharedCtor();
+  if (!is_message_owned) {
+    RegisterArenaDtor(arena);
+  }
+  // @@protoc_insertion_point(arena_constructor:google.api.BatchingDescriptorProto)
+}
+BatchingDescriptorProto::BatchingDescriptorProto(const BatchingDescriptorProto& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      discriminator_fields_(from.discriminator_fields_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  batched_field_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    batched_field_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_batched_field().empty()) {
+    batched_field_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_batched_field(), 
+      GetArenaForAllocation());
+  }
+  subresponse_field_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    subresponse_field_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_subresponse_field().empty()) {
+    subresponse_field_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_subresponse_field(), 
+      GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:google.api.BatchingDescriptorProto)
+}
+
+inline void BatchingDescriptorProto::SharedCtor() {
+batched_field_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  batched_field_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+subresponse_field_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  subresponse_field_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), "", GetArenaForAllocation());
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+BatchingDescriptorProto::~BatchingDescriptorProto() {
+  // @@protoc_insertion_point(destructor:google.api.BatchingDescriptorProto)
+  if (GetArenaForAllocation() != nullptr) return;
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+inline void BatchingDescriptorProto::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  batched_field_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  subresponse_field_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void BatchingDescriptorProto::ArenaDtor(void* object) {
+  BatchingDescriptorProto* _this = reinterpret_cast< BatchingDescriptorProto* >(object);
+  (void)_this;
+}
+void BatchingDescriptorProto::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void BatchingDescriptorProto::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void BatchingDescriptorProto::Clear() {
+// @@protoc_insertion_point(message_clear_start:google.api.BatchingDescriptorProto)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  discriminator_fields_.Clear();
+  batched_field_.ClearToEmpty();
+  subresponse_field_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* BatchingDescriptorProto::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string batched_field = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_batched_field();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "google.api.BatchingDescriptorProto.batched_field"));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated string discriminator_fields = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            auto str = _internal_add_discriminator_fields();
+            ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+            CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "google.api.BatchingDescriptorProto.discriminator_fields"));
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<18>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // string subresponse_field = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_subresponse_field();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "google.api.BatchingDescriptorProto.subresponse_field"));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* BatchingDescriptorProto::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:google.api.BatchingDescriptorProto)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string batched_field = 1;
+  if (!this->_internal_batched_field().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_batched_field().data(), static_cast<int>(this->_internal_batched_field().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "google.api.BatchingDescriptorProto.batched_field");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_batched_field(), target);
+  }
+
+  // repeated string discriminator_fields = 2;
+  for (int i = 0, n = this->_internal_discriminator_fields_size(); i < n; i++) {
+    const auto& s = this->_internal_discriminator_fields(i);
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      s.data(), static_cast<int>(s.length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "google.api.BatchingDescriptorProto.discriminator_fields");
+    target = stream->WriteString(2, s, target);
+  }
+
+  // string subresponse_field = 3;
+  if (!this->_internal_subresponse_field().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_subresponse_field().data(), static_cast<int>(this->_internal_subresponse_field().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "google.api.BatchingDescriptorProto.subresponse_field");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_subresponse_field(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:google.api.BatchingDescriptorProto)
+  return target;
+}
+
+size_t BatchingDescriptorProto::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:google.api.BatchingDescriptorProto)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated string discriminator_fields = 2;
+  total_size += 1 *
+      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(discriminator_fields_.size());
+  for (int i = 0, n = discriminator_fields_.size(); i < n; i++) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+      discriminator_fields_.Get(i));
+  }
+
+  // string batched_field = 1;
+  if (!this->_internal_batched_field().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_batched_field());
+  }
+
+  // string subresponse_field = 3;
+  if (!this->_internal_subresponse_field().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_subresponse_field());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData BatchingDescriptorProto::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSizeCheck,
+    BatchingDescriptorProto::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*BatchingDescriptorProto::GetClassData() const { return &_class_data_; }
+
+void BatchingDescriptorProto::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message* to,
+                      const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+  static_cast<BatchingDescriptorProto *>(to)->MergeFrom(
+      static_cast<const BatchingDescriptorProto &>(from));
+}
+
+
+void BatchingDescriptorProto::MergeFrom(const BatchingDescriptorProto& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:google.api.BatchingDescriptorProto)
+  GOOGLE_DCHECK_NE(&from, this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  discriminator_fields_.MergeFrom(from.discriminator_fields_);
+  if (!from._internal_batched_field().empty()) {
+    _internal_set_batched_field(from._internal_batched_field());
+  }
+  if (!from._internal_subresponse_field().empty()) {
+    _internal_set_subresponse_field(from._internal_subresponse_field());
+  }
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void BatchingDescriptorProto::CopyFrom(const BatchingDescriptorProto& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:google.api.BatchingDescriptorProto)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BatchingDescriptorProto::IsInitialized() const {
+  return true;
+}
+
+void BatchingDescriptorProto::InternalSwap(BatchingDescriptorProto* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  discriminator_fields_.InternalSwap(&other->discriminator_fields_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      &batched_field_, lhs_arena,
+      &other->batched_field_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      &subresponse_field_, lhs_arena,
+      &other->subresponse_field_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata BatchingDescriptorProto::GetMetadata() const {
+  return ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(
+      &descriptor_table_google_2fapi_2fclient_2eproto_getter, &descriptor_table_google_2fapi_2fclient_2eproto_once,
+      file_level_metadata_google_2fapi_2fclient_2eproto[21]);
 }
 const std::string method_signature_default("");
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY ::PROTOBUF_NAMESPACE_ID::internal::ExtensionIdentifier< ::PROTOBUF_NAMESPACE_ID::MethodOptions,
@@ -5415,6 +6599,15 @@ template<> PROTOBUF_NOINLINE ::google::api::MethodSettings* Arena::CreateMaybeMe
 }
 template<> PROTOBUF_NOINLINE ::google::api::SelectiveGapicGeneration* Arena::CreateMaybeMessage< ::google::api::SelectiveGapicGeneration >(Arena* arena) {
   return Arena::CreateMessageInternal< ::google::api::SelectiveGapicGeneration >(arena);
+}
+template<> PROTOBUF_NOINLINE ::google::api::BatchingConfigProto* Arena::CreateMaybeMessage< ::google::api::BatchingConfigProto >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::google::api::BatchingConfigProto >(arena);
+}
+template<> PROTOBUF_NOINLINE ::google::api::BatchingSettingsProto* Arena::CreateMaybeMessage< ::google::api::BatchingSettingsProto >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::google::api::BatchingSettingsProto >(arena);
+}
+template<> PROTOBUF_NOINLINE ::google::api::BatchingDescriptorProto* Arena::CreateMaybeMessage< ::google::api::BatchingDescriptorProto >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::google::api::BatchingDescriptorProto >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

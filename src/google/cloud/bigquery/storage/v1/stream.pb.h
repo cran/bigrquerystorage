@@ -1409,7 +1409,7 @@ class WriteStream final :
   std::string* _internal_mutable_name();
   public:
 
-  // string location = 8 [(.google.api.field_behavior) = IMMUTABLE];
+  // string location = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
   void clear_location();
   const std::string& location() const;
   template <typename ArgT0 = const std::string&, typename... ArgT>
@@ -3028,7 +3028,7 @@ inline void WriteStream::set_write_mode(::google::cloud::bigquery::storage::v1::
   // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.WriteStream.write_mode)
 }
 
-// string location = 8 [(.google.api.field_behavior) = IMMUTABLE];
+// string location = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
 inline void WriteStream::clear_location() {
   location_.ClearToEmpty();
 }

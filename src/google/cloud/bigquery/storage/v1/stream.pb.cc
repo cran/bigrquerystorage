@@ -261,7 +261,7 @@ const char descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2f
   "e.cloud.bigquery.storage.v1.TableSchemaB"
   "\003\340A\003\022P\n\nwrite_mode\030\007 \001(\01627.google.cloud."
   "bigquery.storage.v1.WriteStream.WriteMod"
-  "eB\003\340A\005\022\025\n\010location\030\010 \001(\tB\003\340A\005\"F\n\004Type\022\024\n"
+  "eB\003\340A\005\022\025\n\010location\030\010 \001(\tB\003\340A\003\"F\n\004Type\022\024\n"
   "\020TYPE_UNSPECIFIED\020\000\022\r\n\tCOMMITTED\020\001\022\013\n\007PE"
   "NDING\020\002\022\014\n\010BUFFERED\020\003\"3\n\tWriteMode\022\032\n\026WR"
   "ITE_MODE_UNSPECIFIED\020\000\022\n\n\006INSERT\020\001:v\352As\n"
@@ -2252,7 +2252,7 @@ const char* WriteStream::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID
         } else
           goto handle_unusual;
         continue;
-      // string location = 8 [(.google.api.field_behavior) = IMMUTABLE];
+      // string location = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
       case 8:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 66)) {
           auto str = _internal_mutable_location();
@@ -2339,7 +2339,7 @@ uint8_t* WriteStream::_InternalSerialize(
       7, this->_internal_write_mode(), target);
   }
 
-  // string location = 8 [(.google.api.field_behavior) = IMMUTABLE];
+  // string location = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
   if (!this->_internal_location().empty()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
       this->_internal_location().data(), static_cast<int>(this->_internal_location().length()),
@@ -2372,7 +2372,7 @@ size_t WriteStream::ByteSizeLong() const {
         this->_internal_name());
   }
 
-  // string location = 8 [(.google.api.field_behavior) = IMMUTABLE];
+  // string location = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];
   if (!this->_internal_location().empty()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(

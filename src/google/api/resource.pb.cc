@@ -110,17 +110,17 @@ const char descriptor_table_protodef_google_2fapi_2fresource_2eproto[] PROTOBUF_
   "s\030\235\010 \003(\0132\036.google.api.ResourceDescriptor"
   ":R\n\010resource\022\037.google.protobuf.MessageOp"
   "tions\030\235\010 \001(\0132\036.google.api.ResourceDescri"
-  "ptorBn\n\016com.google.apiB\rResourceProtoP\001Z"
+  "ptorBk\n\016com.google.apiB\rResourceProtoP\001Z"
   "Agoogle.golang.org/genproto/googleapis/a"
-  "pi/annotations;annotations\370\001\001\242\002\004GAPIb\006pr"
-  "oto3"
+  "pi/annotations;annotations\242\002\004GAPIb\006proto"
+  "3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_google_2fapi_2fresource_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2fdescriptor_2eproto,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_google_2fapi_2fresource_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_google_2fapi_2fresource_2eproto = {
-  false, false, 884, descriptor_table_protodef_google_2fapi_2fresource_2eproto, "google/api/resource.proto", 
+  false, false, 881, descriptor_table_protodef_google_2fapi_2fresource_2eproto, "google/api/resource.proto", 
   &descriptor_table_google_2fapi_2fresource_2eproto_once, descriptor_table_google_2fapi_2fresource_2eproto_deps, 1, 2,
   schemas, file_default_instances, TableStruct_google_2fapi_2fresource_2eproto::offsets,
   file_level_metadata_google_2fapi_2fresource_2eproto, file_level_enum_descriptors_google_2fapi_2fresource_2eproto, file_level_service_descriptors_google_2fapi_2fresource_2eproto,

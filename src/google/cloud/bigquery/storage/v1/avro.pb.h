@@ -30,6 +30,7 @@
 #include <google/protobuf/message.h>
 #include <google/protobuf/repeated_field.h>  // IWYU pragma: export
 #include <google/protobuf/extension_set.h>  // IWYU pragma: export
+#include <google/protobuf/generated_enum_reflection.h>
 #include <google/protobuf/unknown_field_set.h>
 // @@protoc_insertion_point(includes)
 #include <google/protobuf/port_def.inc>
@@ -83,6 +84,33 @@ namespace bigquery {
 namespace storage {
 namespace v1 {
 
+enum AvroSerializationOptions_PicosTimestampPrecision : int {
+  AvroSerializationOptions_PicosTimestampPrecision_PICOS_TIMESTAMP_PRECISION_UNSPECIFIED = 0,
+  AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_MICROS = 1,
+  AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_NANOS = 2,
+  AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_PICOS = 3,
+  AvroSerializationOptions_PicosTimestampPrecision_AvroSerializationOptions_PicosTimestampPrecision_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  AvroSerializationOptions_PicosTimestampPrecision_AvroSerializationOptions_PicosTimestampPrecision_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool AvroSerializationOptions_PicosTimestampPrecision_IsValid(int value);
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_MIN = AvroSerializationOptions_PicosTimestampPrecision_PICOS_TIMESTAMP_PRECISION_UNSPECIFIED;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_MAX = AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_PICOS;
+constexpr int AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_ARRAYSIZE = AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AvroSerializationOptions_PicosTimestampPrecision_descriptor();
+template<typename T>
+inline const std::string& AvroSerializationOptions_PicosTimestampPrecision_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, AvroSerializationOptions_PicosTimestampPrecision>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function AvroSerializationOptions_PicosTimestampPrecision_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    AvroSerializationOptions_PicosTimestampPrecision_descriptor(), enum_t_value);
+}
+inline bool AvroSerializationOptions_PicosTimestampPrecision_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AvroSerializationOptions_PicosTimestampPrecision* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AvroSerializationOptions_PicosTimestampPrecision>(
+    AvroSerializationOptions_PicosTimestampPrecision_descriptor(), name, value);
+}
 // ===================================================================
 
 class AvroSchema final :
@@ -517,10 +545,45 @@ class AvroSerializationOptions final :
 
   // nested types ----------------------------------------------------
 
+  typedef AvroSerializationOptions_PicosTimestampPrecision PicosTimestampPrecision;
+  static constexpr PicosTimestampPrecision PICOS_TIMESTAMP_PRECISION_UNSPECIFIED =
+    AvroSerializationOptions_PicosTimestampPrecision_PICOS_TIMESTAMP_PRECISION_UNSPECIFIED;
+  static constexpr PicosTimestampPrecision TIMESTAMP_PRECISION_MICROS =
+    AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_MICROS;
+  static constexpr PicosTimestampPrecision TIMESTAMP_PRECISION_NANOS =
+    AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_NANOS;
+  static constexpr PicosTimestampPrecision TIMESTAMP_PRECISION_PICOS =
+    AvroSerializationOptions_PicosTimestampPrecision_TIMESTAMP_PRECISION_PICOS;
+  static inline bool PicosTimestampPrecision_IsValid(int value) {
+    return AvroSerializationOptions_PicosTimestampPrecision_IsValid(value);
+  }
+  static constexpr PicosTimestampPrecision PicosTimestampPrecision_MIN =
+    AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_MIN;
+  static constexpr PicosTimestampPrecision PicosTimestampPrecision_MAX =
+    AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_MAX;
+  static constexpr int PicosTimestampPrecision_ARRAYSIZE =
+    AvroSerializationOptions_PicosTimestampPrecision_PicosTimestampPrecision_ARRAYSIZE;
+  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
+  PicosTimestampPrecision_descriptor() {
+    return AvroSerializationOptions_PicosTimestampPrecision_descriptor();
+  }
+  template<typename T>
+  static inline const std::string& PicosTimestampPrecision_Name(T enum_t_value) {
+    static_assert(::std::is_same<T, PicosTimestampPrecision>::value ||
+      ::std::is_integral<T>::value,
+      "Incorrect type passed to function PicosTimestampPrecision_Name.");
+    return AvroSerializationOptions_PicosTimestampPrecision_Name(enum_t_value);
+  }
+  static inline bool PicosTimestampPrecision_Parse(::PROTOBUF_NAMESPACE_ID::ConstStringParam name,
+      PicosTimestampPrecision* value) {
+    return AvroSerializationOptions_PicosTimestampPrecision_Parse(name, value);
+  }
+
   // accessors -------------------------------------------------------
 
   enum : int {
     kEnableDisplayNameAttributeFieldNumber = 1,
+    kPicosTimestampPrecisionFieldNumber = 2,
   };
   // bool enable_display_name_attribute = 1;
   void clear_enable_display_name_attribute();
@@ -531,6 +594,15 @@ class AvroSerializationOptions final :
   void _internal_set_enable_display_name_attribute(bool value);
   public:
 
+  // .google.cloud.bigquery.storage.v1.AvroSerializationOptions.PicosTimestampPrecision picos_timestamp_precision = 2;
+  void clear_picos_timestamp_precision();
+  ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision picos_timestamp_precision() const;
+  void set_picos_timestamp_precision(::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision value);
+  private:
+  ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision _internal_picos_timestamp_precision() const;
+  void _internal_set_picos_timestamp_precision(::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision value);
+  public:
+
   // @@protoc_insertion_point(class_scope:google.cloud.bigquery.storage.v1.AvroSerializationOptions)
  private:
   class _Internal;
@@ -539,6 +611,7 @@ class AvroSerializationOptions final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   bool enable_display_name_attribute_;
+  int picos_timestamp_precision_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto;
 };
@@ -703,6 +776,26 @@ inline void AvroSerializationOptions::set_enable_display_name_attribute(bool val
   // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.AvroSerializationOptions.enable_display_name_attribute)
 }
 
+// .google.cloud.bigquery.storage.v1.AvroSerializationOptions.PicosTimestampPrecision picos_timestamp_precision = 2;
+inline void AvroSerializationOptions::clear_picos_timestamp_precision() {
+  picos_timestamp_precision_ = 0;
+}
+inline ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::_internal_picos_timestamp_precision() const {
+  return static_cast< ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision >(picos_timestamp_precision_);
+}
+inline ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::picos_timestamp_precision() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.AvroSerializationOptions.picos_timestamp_precision)
+  return _internal_picos_timestamp_precision();
+}
+inline void AvroSerializationOptions::_internal_set_picos_timestamp_precision(::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision value) {
+  
+  picos_timestamp_precision_ = value;
+}
+inline void AvroSerializationOptions::set_picos_timestamp_precision(::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision value) {
+  _internal_set_picos_timestamp_precision(value);
+  // @@protoc_insertion_point(field_set:google.cloud.bigquery.storage.v1.AvroSerializationOptions.picos_timestamp_precision)
+}
+
 #ifdef __GNUC__
   # pragma GCC diagnostic pop
 #endif  // __GNUC__
@@ -718,6 +811,16 @@ inline void AvroSerializationOptions::set_enable_display_name_attribute(bool val
 }  // namespace bigquery
 }  // namespace cloud
 }  // namespace google
+
+PROTOBUF_NAMESPACE_OPEN
+
+template <> struct is_proto_enum< ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision>() {
+  return ::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision_descriptor();
+}
+
+PROTOBUF_NAMESPACE_CLOSE
 
 // @@protoc_insertion_point(global_scope)
 

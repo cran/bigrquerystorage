@@ -122,6 +122,11 @@ test_that("the return type of integer columns is set by the bigint argument", {
   out_chr <- bqs_table_download(qry, bigrquery::bq_test_project(), as_tibble = TRUE, bigint = "character", quiet = TRUE)$x
   expect_identical(out_chr, x)
 
+  sql_rep <- "SELECT [9223372036854775295, 2] AS rep, STRUCT([9223372036854775295, 3] AS nested_rep) AS s UNION ALL SELECT [4], STRUCT([5] AS nested_rep)"
+  qry_rep <- bigrquery::bq_project_query(bigrquery::bq_test_project(), sql_rep, quiet = TRUE)
+  df_rep <- bqs_table_download(qry_rep, bigrquery::bq_test_project(), bigint = "integer64", quiet = TRUE)
+  expect_identical(df_rep$rep[[1]], bit64::as.integer64(c("9223372036854775295", "2")))
+  expect_identical(df_rep$s$nested_rep[[1]], bit64::as.integer64(c("9223372036854775295", "3")))
 })
 
 test_that("float return as numeric", {
@@ -247,3 +252,305 @@ test_that("post process parse works", {
   expect_true(inherits(df$gg$geo[[1]], "wk_wkt"))
   expect_equal(length(df2), 3)
 })
+
+test_that("type, compression, and Decimal128 fast path work", {
+  auth_fn()
+  sql <- "SELECT NUMERIC '12345.6789' AS num, CAST(NULL AS NUMERIC) AS num_na, 42 AS int_col, 'hello' AS str_col"
+  tb <- bigrquery::bq_project_query(bigrquery::bq_test_project(), sql, quiet = TRUE)
+
+  res_tb <- bqs_table_download(tb, bigrquery::bq_test_project(), quiet = TRUE, type = "tibble")
+  expect_s3_class(res_tb, "tbl_df")
+  expect_equal(res_tb$num, 12345.6789)
+  expect_true(is.na(res_tb$num_na))
+  expect_identical(res_tb$int_col, 42L)
+  expect_identical(res_tb$str_col, "hello")
+
+  res_df <- bqs_table_download(tb, bigrquery::bq_test_project(), quiet = TRUE, type = "data.frame", compression = "none")
+  expect_true(is.data.frame(res_df) && !inherits(res_df, "tbl_df"))
+  expect_equal(res_df$num, 12345.6789)
+
+  res_arrow <- bqs_table_download(tb, bigrquery::bq_test_project(), quiet = TRUE, type = "arrow")
+  expect_s3_class(res_arrow, "nanoarrow_array_stream")
+
+  if (requireNamespace("data.table", quietly = TRUE)) {
+    res_dt <- bqs_table_download(tb, bigrquery::bq_test_project(), quiet = TRUE, type = "data.table")
+    expect_s3_class(res_dt, "data.table")
+    expect_equal(res_dt$num, 12345.6789)
+  }
+})
+
+# Upload (BigQueryWrite) --------------------------------------------------
+
+test_that("bqs_table_upload supports all types, nested structs, repeated fields, and dispositions", {
+  auth_fn()
+
+  ds <- bigrquery::bq_test_dataset()
+
+  df <- tibble::tibble(
+    int_col = c(1L, 2L, NA_integer_),
+    int64_col = bit64::as.integer64(c("9223372036854775295", "-42", NA)),
+    dbl_col = c(1.5, -2.5, NA_real_),
+    lgl_col = c(TRUE, FALSE, NA),
+    chr_col = c("hello", "\U0001f603", NA_character_),
+    fct_col = factor(c("a", "b", NA)),
+    bytes_col = blob::as_blob(list(as.raw(c(1, 2)), as.raw(c(3, 4, 5)), NULL)),
+    date_col = as.Date(c("2024-01-01", "2024-01-02", NA)),
+    time_col = hms::hms(hours = c(1, 2, NA), minutes = c(3, 4, NA), seconds = c(5.5, 6.5, NA)),
+    ts_col = as.POSIXct(c("2024-01-01 01:02:03", "2024-01-02 04:05:06", NA), tz = "UTC"),
+    geo_col = wk::wkt(c("POINT (30 10)", "POINT (15 5)", NA)),
+    struct_col = tibble::tibble(
+      x = c(10L, 11L, NA_integer_),
+      y = c("u", "v", NA_character_),
+      big = bit64::as.integer64(c("9223372036854775295", "-9007199254740993", NA)),
+      nested_s = tibble::tibble(deep_big = bit64::as.integer64(c("9223372036854775295", "-9007199254740993", NA)))
+    ),
+    rep_int_col = list(1:3, integer(0), 4:5),
+    rep_struct_col = list(
+      tibble::tibble(a = bit64::as.integer64(c("9223372036854775295", "2")), b = c("p", "q")),
+      tibble::tibble(a = bit64::as.integer64(character(0)), b = character(0)),
+      tibble::tibble(a = bit64::as.integer64("-9007199254740993"), b = "r")
+    )
+  )
+
+  tb <- bigrquery::bq_table(ds, "test_upload_all")
+
+  # CREATE_NEVER fails when table does not exist
+  expect_error(
+    bqs_table_upload(tb, df, create_disposition = "CREATE_NEVER", quiet = TRUE),
+    "CREATE_NEVER"
+  )
+
+  # CREATE_IF_NEEDED creates table and uploads rows
+  bqs_table_upload(tb, df, quiet = TRUE)
+  out <- bqs_table_download(tb, tb$project, bigint = "integer64", quiet = TRUE)
+  expect_equal(nrow(out), 3L)
+  expect_identical(out$int64_col, df$int64_col)
+  expect_identical(out$chr_col, df$chr_col)
+  expect_identical(out$fct_col, as.character(df$fct_col))
+  expect_identical(out$bytes_col, df$bytes_col)
+  expect_identical(out$date_col, df$date_col)
+  expect_equal(out$time_col, df$time_col)
+  expect_equal(out$ts_col, df$ts_col)
+  expect_identical(out$struct_col$y, df$struct_col$y)
+  expect_identical(out$struct_col$big, df$struct_col$big)
+  expect_identical(out$struct_col$nested_s$deep_big, df$struct_col$nested_s$deep_big)
+  expect_identical(out$rep_int_col[[1]], bit64::as.integer64(1:3))
+  expect_identical(out$rep_struct_col[[1]]$a, df$rep_struct_col[[1]]$a)
+  expect_identical(out$rep_struct_col[[3]]$a, df$rep_struct_col[[3]]$a)
+  expect_identical(out$rep_struct_col[[1]]$b, c("p", "q"))
+
+  # WRITE_EMPTY fails on non-empty table
+  expect_error(
+    bqs_table_upload(tb, df[1, ], write_disposition = "WRITE_EMPTY", quiet = TRUE),
+    "WRITE_EMPTY"
+  )
+
+  # WRITE_APPEND appends rows
+  bqs_table_upload(tb, df[1, ], write_disposition = "WRITE_APPEND", quiet = TRUE)
+  expect_equal(nrow(bqs_table_download(tb, tb$project, bigint = "integer64", quiet = TRUE)), 4L)
+
+  # WRITE_TRUNCATE replaces rows
+  bqs_table_upload(tb, df[1:2, ], write_disposition = "WRITE_TRUNCATE", quiet = TRUE)
+  expect_equal(nrow(bqs_table_download(tb, tb$project, bigint = "integer64", quiet = TRUE)), 2L)
+})
+
+test_that("bqs_table_upload supports NUMERIC, BIGNUMERIC, DATETIME, and arrow stream input", {
+  auth_fn()
+
+  ds <- bigrquery::bq_test_dataset()
+
+  tb_num <- bigrquery::bq_table(ds, "test_upload_num")
+  df_num <- tibble::tibble(
+    num_col = c(12345.6789, -67.89, NA_real_),
+    bn_col = c("12345.6789", "-0.5", NA_character_),
+    dt_col = as.POSIXct(c("2024-01-01 01:02:03", "2024-01-02 04:05:06", NA), tz = "UTC")
+  )
+  fields_num <- list(
+    bigrquery::bq_field("num_col", "NUMERIC"),
+    bigrquery::bq_field("bn_col", "BIGNUMERIC"),
+    bigrquery::bq_field("dt_col", "DATETIME")
+  )
+  bqs_table_upload(tb_num, df_num, fields = fields_num, quiet = TRUE)
+  out_num <- bqs_table_download(tb_num, tb_num$project, quiet = TRUE)
+  expect_equal(out_num$num_col, df_num$num_col)
+  expect_equal(out_num$bn_col, c(12345.6789, -0.5, NA_real_))
+  expect_equal(out_num$dt_col, df_num$dt_col)
+
+  # Upload directly from a nanoarrow_array_stream
+  stream <- bqs_table_download(tb_num, tb_num$project, type = "arrow", quiet = TRUE)
+  tb_arrow <- bigrquery::bq_table(ds, "test_upload_arrow")
+  bqs_table_upload(tb_arrow, stream, quiet = TRUE)
+  out_arrow <- bqs_table_download(tb_arrow, tb_arrow$project, quiet = TRUE)
+  expect_equal(out_arrow, out_num)
+})
+
+test_that("bqs_table_upload supports multi-stream parallel ZSTD uploads across AUTO, PENDING, and DEFAULT", {
+  auth_fn()
+
+  ds <- bigrquery::bq_test_dataset()
+  n <- 20000L
+  df_multi <- tibble::tibble(
+    id = seq_len(n),
+    val = seq_len(n) * 1.25,
+    flag = seq_len(n) %% 2L == 0L,
+    grp = rep(c("alpha", "beta", "gamma", "delta"), length.out = n)
+  )
+
+  # Multi-stream PENDING with ZSTD/auto compression
+  tb_pend <- bigrquery::bq_table(ds, "test_upload_multi_pending")
+  bqs_table_upload(
+    tb_pend,
+    df_multi,
+    stream_type = "PENDING",
+    max_stream_count = 4L,
+    row_batch_size = 2500L,
+    compression = "auto",
+    quiet = TRUE
+  )
+  out_pend <- bqs_table_download(tb_pend, tb_pend$project, quiet = TRUE)
+  out_pend <- out_pend[order(out_pend$id), ]
+  expect_equal(nrow(out_pend), n)
+  expect_identical(out_pend$id, df_multi$id)
+  expect_equal(out_pend$val, df_multi$val)
+  expect_identical(out_pend$flag, df_multi$flag)
+  expect_identical(out_pend$grp, df_multi$grp)
+
+  # Multi-stream AUTO (uses DEFAULT on brand-new table) + uncompressed WRITE_APPEND (uses PENDING)
+  tb_auto <- bigrquery::bq_table(ds, "test_upload_multi_auto")
+  bqs_table_upload(
+    tb_auto,
+    df_multi[1:10000, ],
+    stream_type = "AUTO",
+    max_stream_count = 3L,
+    row_batch_size = 2500L,
+    quiet = TRUE
+  )
+  bqs_table_upload(
+    tb_auto,
+    df_multi[10001:20000, ],
+    write_disposition = "WRITE_APPEND",
+    stream_type = "AUTO",
+    max_stream_count = 3L,
+    row_batch_size = 2500L,
+    compression = "none",
+    quiet = TRUE
+  )
+  out_auto <- bqs_table_download(tb_auto, tb_auto$project, quiet = TRUE)
+  out_auto <- out_auto[order(out_auto$id), ]
+  expect_equal(nrow(out_auto), n)
+  expect_identical(out_auto$id, df_multi$id)
+})
+
+test_that("fused direct download handles low/high cardinality strings, NaN vs NULL, and n_max", {
+  auth_fn()
+
+  sql <- "
+    SELECT
+      id,
+      IF(MOD(id, 5) = 0, NULL, CONCAT('cat_', CAST(MOD(id, 4) AS STRING))) AS low_card_str,
+      IF(MOD(id, 7) = 0, NULL, GENERATE_UUID()) AS high_card_str,
+      CASE MOD(id, 4)
+        WHEN 0 THEN NULL
+        WHEN 1 THEN IEEE_DIVIDE(0.0, 0.0)
+        ELSE CAST(id AS FLOAT64) * 0.5
+      END AS dbl_val,
+      MOD(id, 3) = 0 AS flag_val
+    FROM UNNEST(GENERATE_ARRAY(1, 5000)) AS id
+  "
+  tb <- bigrquery::bq_project_query(bigrquery::bq_test_project(), sql, quiet = TRUE)
+
+  df_none <- bqs_table_download(tb, bigrquery::bq_test_project(), compression = "none", quiet = TRUE)
+  df_none <- df_none[order(df_none$id), ]
+
+  expect_equal(nrow(df_none), 5000L)
+  expect_identical(df_none$id, 1:5000)
+  expect_identical(is.na(df_none$dbl_val), df_none$id %% 4L %in% c(0L, 1L))
+  expect_identical(is.nan(df_none$dbl_val), df_none$id %% 4L == 1L)
+
+  if (bqs_has_zstd() || isTRUE(nanoarrow::nanoarrow_with_zstd())) {
+    df_zstd <- bqs_table_download(tb, bigrquery::bq_test_project(), compression = "zstd", quiet = TRUE)
+    df_zstd <- df_zstd[order(df_zstd$id), ]
+    expect_equal(nrow(df_zstd), 5000L)
+    expect_identical(df_zstd$id, df_none$id)
+    expect_identical(df_zstd$low_card_str, df_none$low_card_str)
+    expect_identical(df_zstd$high_card_str, df_none$high_card_str)
+    expect_identical(is.na(df_zstd$dbl_val), is.na(df_none$dbl_val))
+    expect_identical(is.nan(df_zstd$dbl_val), is.nan(df_none$dbl_val))
+  }
+
+  df_lim <- bqs_table_download(tb, bigrquery::bq_test_project(), n_max = 123L, quiet = TRUE)
+  expect_equal(nrow(df_lim), 123L)
+})
+
+test_that("edge cases: NaN upload, NA factor level, INT64_MAX overflow, n_max on NULL BYTES, and wide uncompressed rows", {
+  auth_fn()
+
+  ds <- bigrquery::bq_test_dataset()
+
+  # 1. NaN vs NA_real_ and explicit NA factor level round-trip
+  tb_edge <- bigrquery::bq_table(ds, "test_edge_nan_fct")
+  df_edge <- tibble::tibble(
+    idx = 1:4,
+    dbl = c(NaN, NA_real_, 1.5, -2.5),
+    fct = factor(c("x", NA, "y", NA), exclude = NULL)
+  )
+  bqs_table_upload(tb_edge, df_edge, stream_type = "PENDING", quiet = TRUE)
+  out_edge <- bqs_table_download(tb_edge, tb_edge$project, quiet = TRUE)
+  out_edge <- out_edge[order(out_edge$idx), ]
+  expect_identical(is.nan(out_edge$dbl), c(TRUE, FALSE, FALSE, FALSE))
+  expect_identical(is.na(out_edge$dbl), c(TRUE, TRUE, FALSE, FALSE))
+  expect_identical(out_edge$fct, c("x", NA_character_, "y", NA_character_))
+
+  # 2. INT64_MAX / INT64_MIN overflow under bigint = "integer" and n_max = 1 on NULL fallback BYTES
+  sql_ovf <- "
+    SELECT
+      id,
+      CASE id
+        WHEN 1 THEN 9223372036854775807
+        WHEN 2 THEN -9223372036854775808
+        WHEN 3 THEN 42
+        ELSE NULL
+      END AS big_i64,
+      CAST(NULL AS BYTES) AS null_bytes
+    FROM UNNEST(GENERATE_ARRAY(1, 1000)) AS id
+  "
+  tb_ovf <- bigrquery::bq_project_query(bigrquery::bq_test_project(), sql_ovf, quiet = TRUE)
+  expect_warning(
+    df_ovf <- bqs_table_download(tb_ovf, bigrquery::bq_test_project(), bigint = "integer", quiet = TRUE),
+    "NAs produced by integer overflow"
+  )
+  df_ovf <- df_ovf[order(df_ovf$id), ]
+  expect_identical(df_ovf$big_i64[1:4], c(NA_integer_, NA_integer_, 42L, NA_integer_))
+
+  df_nmax0 <- bqs_table_download(tb_ovf, bigrquery::bq_test_project(), bigint = "integer64", n_max = 0L, quiet = TRUE)
+  expect_equal(nrow(df_nmax0), 0L)
+  expect_s3_class(df_nmax0$big_i64, "integer64")
+  expect_true(inherits(df_nmax0$null_bytes, "blob"))
+
+  arrow_nmax0 <- bqs_table_download(tb_ovf, bigrquery::bq_test_project(), n_max = 0L, type = "arrow", quiet = TRUE)
+  expect_null(arrow_nmax0$get_next())
+
+  df_nmax1 <- bqs_table_download(tb_ovf, bigrquery::bq_test_project(), bigint = "integer64", n_max = 1L, quiet = TRUE)
+  expect_equal(nrow(df_nmax1), 1L)
+  expect_true(inherits(df_nmax1$null_bytes, "blob"))
+  expect_null(df_nmax1$null_bytes[[1]])
+
+  # 3. Wide rows (~50 KiB strings x 550 rows = ~27.5 MiB uncompressed) with compression = "none"
+  tb_wide <- bigrquery::bq_table(ds, "test_wide_uncompressed")
+  big_str <- strrep("A", 51200L)
+  df_wide <- tibble::tibble(
+    id = seq_len(550L),
+    payload = rep(big_str, 550L)
+  )
+  bqs_table_upload(
+    tb_wide,
+    df_wide,
+    stream_type = "PENDING",
+    compression = "none",
+    quiet = TRUE
+  )
+  out_wide <- bqs_table_download(tb_wide, tb_wide$project, selected_fields = "id", quiet = TRUE)
+  expect_equal(nrow(out_wide), 550L)
+})
+
+

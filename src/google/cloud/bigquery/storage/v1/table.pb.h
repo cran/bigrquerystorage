@@ -33,6 +33,7 @@
 #include <google/protobuf/generated_enum_reflection.h>
 #include <google/protobuf/unknown_field_set.h>
 #include "google/api/field_behavior.pb.h"
+#include <google/protobuf/wrappers.pb.h>
 // @@protoc_insertion_point(includes)
 #include <google/protobuf/port_def.inc>
 #define PROTOBUF_INTERNAL_EXPORT_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto
@@ -678,6 +679,7 @@ class TableFieldSchema final :
     kDescriptionFieldNumber = 6,
     kDefaultValueExpressionFieldNumber = 10,
     kRangeElementTypeFieldNumber = 11,
+    kTimestampPrecisionFieldNumber = 27,
     kTypeFieldNumber = 2,
     kModeFieldNumber = 3,
     kMaxLengthFieldNumber = 7,
@@ -762,6 +764,24 @@ class TableFieldSchema final :
       ::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType* range_element_type);
   ::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType* unsafe_arena_release_range_element_type();
 
+  // .google.protobuf.Int64Value timestamp_precision = 27 [(.google.api.field_behavior) = OPTIONAL];
+  bool has_timestamp_precision() const;
+  private:
+  bool _internal_has_timestamp_precision() const;
+  public:
+  void clear_timestamp_precision();
+  const ::PROTOBUF_NAMESPACE_ID::Int64Value& timestamp_precision() const;
+  PROTOBUF_NODISCARD ::PROTOBUF_NAMESPACE_ID::Int64Value* release_timestamp_precision();
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* mutable_timestamp_precision();
+  void set_allocated_timestamp_precision(::PROTOBUF_NAMESPACE_ID::Int64Value* timestamp_precision);
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Int64Value& _internal_timestamp_precision() const;
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* _internal_mutable_timestamp_precision();
+  public:
+  void unsafe_arena_set_allocated_timestamp_precision(
+      ::PROTOBUF_NAMESPACE_ID::Int64Value* timestamp_precision);
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* unsafe_arena_release_timestamp_precision();
+
   // .google.cloud.bigquery.storage.v1.TableFieldSchema.Type type = 2 [(.google.api.field_behavior) = REQUIRED];
   void clear_type();
   ::google::cloud::bigquery::storage::v1::TableFieldSchema_Type type() const;
@@ -819,6 +839,7 @@ class TableFieldSchema final :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr description_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr default_value_expression_;
   ::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType* range_element_type_;
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* timestamp_precision_;
   int type_;
   int mode_;
   int64_t max_length_;
@@ -1197,6 +1218,92 @@ inline void TableFieldSchema::set_allocated_default_value_expression(std::string
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.TableFieldSchema.default_value_expression)
+}
+
+// .google.protobuf.Int64Value timestamp_precision = 27 [(.google.api.field_behavior) = OPTIONAL];
+inline bool TableFieldSchema::_internal_has_timestamp_precision() const {
+  return this != internal_default_instance() && timestamp_precision_ != nullptr;
+}
+inline bool TableFieldSchema::has_timestamp_precision() const {
+  return _internal_has_timestamp_precision();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Int64Value& TableFieldSchema::_internal_timestamp_precision() const {
+  const ::PROTOBUF_NAMESPACE_ID::Int64Value* p = timestamp_precision_;
+  return p != nullptr ? *p : reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Int64Value&>(
+      ::PROTOBUF_NAMESPACE_ID::_Int64Value_default_instance_);
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Int64Value& TableFieldSchema::timestamp_precision() const {
+  // @@protoc_insertion_point(field_get:google.cloud.bigquery.storage.v1.TableFieldSchema.timestamp_precision)
+  return _internal_timestamp_precision();
+}
+inline void TableFieldSchema::unsafe_arena_set_allocated_timestamp_precision(
+    ::PROTOBUF_NAMESPACE_ID::Int64Value* timestamp_precision) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(timestamp_precision_);
+  }
+  timestamp_precision_ = timestamp_precision;
+  if (timestamp_precision) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:google.cloud.bigquery.storage.v1.TableFieldSchema.timestamp_precision)
+}
+inline ::PROTOBUF_NAMESPACE_ID::Int64Value* TableFieldSchema::release_timestamp_precision() {
+  
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* temp = timestamp_precision_;
+  timestamp_precision_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Int64Value* TableFieldSchema::unsafe_arena_release_timestamp_precision() {
+  // @@protoc_insertion_point(field_release:google.cloud.bigquery.storage.v1.TableFieldSchema.timestamp_precision)
+  
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* temp = timestamp_precision_;
+  timestamp_precision_ = nullptr;
+  return temp;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Int64Value* TableFieldSchema::_internal_mutable_timestamp_precision() {
+  
+  if (timestamp_precision_ == nullptr) {
+    auto* p = CreateMaybeMessage<::PROTOBUF_NAMESPACE_ID::Int64Value>(GetArenaForAllocation());
+    timestamp_precision_ = p;
+  }
+  return timestamp_precision_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::Int64Value* TableFieldSchema::mutable_timestamp_precision() {
+  ::PROTOBUF_NAMESPACE_ID::Int64Value* _msg = _internal_mutable_timestamp_precision();
+  // @@protoc_insertion_point(field_mutable:google.cloud.bigquery.storage.v1.TableFieldSchema.timestamp_precision)
+  return _msg;
+}
+inline void TableFieldSchema::set_allocated_timestamp_precision(::PROTOBUF_NAMESPACE_ID::Int64Value* timestamp_precision) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(timestamp_precision_);
+  }
+  if (timestamp_precision) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper<
+            ::PROTOBUF_NAMESPACE_ID::MessageLite>::GetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(timestamp_precision));
+    if (message_arena != submessage_arena) {
+      timestamp_precision = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, timestamp_precision, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  timestamp_precision_ = timestamp_precision;
+  // @@protoc_insertion_point(field_set_allocated:google.cloud.bigquery.storage.v1.TableFieldSchema.timestamp_precision)
 }
 
 // .google.cloud.bigquery.storage.v1.TableFieldSchema.FieldElementType range_element_type = 11 [(.google.api.field_behavior) = OPTIONAL];

@@ -53,6 +53,7 @@ constexpr TableFieldSchema::TableFieldSchema(
   , description_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
   , default_value_expression_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
   , range_element_type_(nullptr)
+  , timestamp_precision_(nullptr)
   , type_(0)
 
   , mode_(0)
@@ -108,6 +109,7 @@ const uint32_t TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2epr
   PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::TableFieldSchema, precision_),
   PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::TableFieldSchema, scale_),
   PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::TableFieldSchema, default_value_expression_),
+  PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::TableFieldSchema, timestamp_precision_),
   PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::TableFieldSchema, range_element_type_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -125,45 +127,48 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 const char descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n,google/cloud/bigquery/storage/v1/table"
   ".proto\022 google.cloud.bigquery.storage.v1"
-  "\032\037google/api/field_behavior.proto\"Q\n\013Tab"
-  "leSchema\022B\n\006fields\030\001 \003(\01322.google.cloud."
-  "bigquery.storage.v1.TableFieldSchema\"\375\006\n"
-  "\020TableFieldSchema\022\021\n\004name\030\001 \001(\tB\003\340A\002\022J\n\004"
-  "type\030\002 \001(\01627.google.cloud.bigquery.stora"
-  "ge.v1.TableFieldSchema.TypeB\003\340A\002\022J\n\004mode"
-  "\030\003 \001(\01627.google.cloud.bigquery.storage.v"
-  "1.TableFieldSchema.ModeB\003\340A\001\022G\n\006fields\030\004"
-  " \003(\01322.google.cloud.bigquery.storage.v1."
-  "TableFieldSchemaB\003\340A\001\022\030\n\013description\030\006 \001"
-  "(\tB\003\340A\001\022\027\n\nmax_length\030\007 \001(\003B\003\340A\001\022\026\n\tprec"
-  "ision\030\010 \001(\003B\003\340A\001\022\022\n\005scale\030\t \001(\003B\003\340A\001\022%\n\030"
-  "default_value_expression\030\n \001(\tB\003\340A\001\022d\n\022r"
-  "ange_element_type\030\013 \001(\0132C.google.cloud.b"
-  "igquery.storage.v1.TableFieldSchema.Fiel"
-  "dElementTypeB\003\340A\001\032^\n\020FieldElementType\022J\n"
-  "\004type\030\001 \001(\01627.google.cloud.bigquery.stor"
-  "age.v1.TableFieldSchema.TypeB\003\340A\002\"\340\001\n\004Ty"
-  "pe\022\024\n\020TYPE_UNSPECIFIED\020\000\022\n\n\006STRING\020\001\022\t\n\005"
-  "INT64\020\002\022\n\n\006DOUBLE\020\003\022\n\n\006STRUCT\020\004\022\t\n\005BYTES"
-  "\020\005\022\010\n\004BOOL\020\006\022\r\n\tTIMESTAMP\020\007\022\010\n\004DATE\020\010\022\010\n"
-  "\004TIME\020\t\022\014\n\010DATETIME\020\n\022\r\n\tGEOGRAPHY\020\013\022\013\n\007"
-  "NUMERIC\020\014\022\016\n\nBIGNUMERIC\020\r\022\014\n\010INTERVAL\020\016\022"
-  "\010\n\004JSON\020\017\022\t\n\005RANGE\020\020\"F\n\004Mode\022\024\n\020MODE_UNS"
-  "PECIFIED\020\000\022\014\n\010NULLABLE\020\001\022\014\n\010REQUIRED\020\002\022\014"
-  "\n\010REPEATED\020\003B\272\001\n$com.google.cloud.bigque"
-  "ry.storage.v1B\nTableProtoP\001Z>cloud.googl"
-  "e.com/go/bigquery/storage/apiv1/storagep"
-  "b;storagepb\252\002 Google.Cloud.BigQuery.Stor"
-  "age.V1\312\002 Google\\Cloud\\BigQuery\\Storage\\V"
-  "1b\006proto3"
+  "\032\037google/api/field_behavior.proto\032\036googl"
+  "e/protobuf/wrappers.proto\"Q\n\013TableSchema"
+  "\022B\n\006fields\030\001 \003(\01322.google.cloud.bigquery"
+  ".storage.v1.TableFieldSchema\"\274\007\n\020TableFi"
+  "eldSchema\022\021\n\004name\030\001 \001(\tB\003\340A\002\022J\n\004type\030\002 \001"
+  "(\01627.google.cloud.bigquery.storage.v1.Ta"
+  "bleFieldSchema.TypeB\003\340A\002\022J\n\004mode\030\003 \001(\01627"
+  ".google.cloud.bigquery.storage.v1.TableF"
+  "ieldSchema.ModeB\003\340A\001\022G\n\006fields\030\004 \003(\01322.g"
+  "oogle.cloud.bigquery.storage.v1.TableFie"
+  "ldSchemaB\003\340A\001\022\030\n\013description\030\006 \001(\tB\003\340A\001\022"
+  "\027\n\nmax_length\030\007 \001(\003B\003\340A\001\022\026\n\tprecision\030\010 "
+  "\001(\003B\003\340A\001\022\022\n\005scale\030\t \001(\003B\003\340A\001\022%\n\030default_"
+  "value_expression\030\n \001(\tB\003\340A\001\022=\n\023timestamp"
+  "_precision\030\033 \001(\0132\033.google.protobuf.Int64"
+  "ValueB\003\340A\001\022d\n\022range_element_type\030\013 \001(\0132C"
+  ".google.cloud.bigquery.storage.v1.TableF"
+  "ieldSchema.FieldElementTypeB\003\340A\001\032^\n\020Fiel"
+  "dElementType\022J\n\004type\030\001 \001(\01627.google.clou"
+  "d.bigquery.storage.v1.TableFieldSchema.T"
+  "ypeB\003\340A\002\"\340\001\n\004Type\022\024\n\020TYPE_UNSPECIFIED\020\000\022"
+  "\n\n\006STRING\020\001\022\t\n\005INT64\020\002\022\n\n\006DOUBLE\020\003\022\n\n\006ST"
+  "RUCT\020\004\022\t\n\005BYTES\020\005\022\010\n\004BOOL\020\006\022\r\n\tTIMESTAMP"
+  "\020\007\022\010\n\004DATE\020\010\022\010\n\004TIME\020\t\022\014\n\010DATETIME\020\n\022\r\n\t"
+  "GEOGRAPHY\020\013\022\013\n\007NUMERIC\020\014\022\016\n\nBIGNUMERIC\020\r"
+  "\022\014\n\010INTERVAL\020\016\022\010\n\004JSON\020\017\022\t\n\005RANGE\020\020\"F\n\004M"
+  "ode\022\024\n\020MODE_UNSPECIFIED\020\000\022\014\n\010NULLABLE\020\001\022"
+  "\014\n\010REQUIRED\020\002\022\014\n\010REPEATED\020\003B\272\001\n$com.goog"
+  "le.cloud.bigquery.storage.v1B\nTableProto"
+  "P\001Z>cloud.google.com/go/bigquery/storage"
+  "/apiv1/storagepb;storagepb\252\002 Google.Clou"
+  "d.BigQuery.Storage.V1\312\002 Google\\Cloud\\Big"
+  "Query\\Storage\\V1b\006proto3"
   ;
-static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_deps[1] = {
+static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_deps[2] = {
   &::descriptor_table_google_2fapi_2ffield_5fbehavior_2eproto,
+  &::descriptor_table_google_2fprotobuf_2fwrappers_2eproto,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto = {
-  false, false, 1289, descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto, "google/cloud/bigquery/storage/v1/table.proto", 
-  &descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_once, descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_deps, 1, 3,
+  false, false, 1384, descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto, "google/cloud/bigquery/storage/v1/table.proto", 
+  &descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_once, descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto_deps, 2, 3,
   schemas, file_default_instances, TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto::offsets,
   file_level_metadata_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto, file_level_enum_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto, file_level_service_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2ftable_2eproto,
 };
@@ -625,12 +630,23 @@ void TableFieldSchema_FieldElementType::InternalSwap(TableFieldSchema_FieldEleme
 
 class TableFieldSchema::_Internal {
  public:
+  static const ::PROTOBUF_NAMESPACE_ID::Int64Value& timestamp_precision(const TableFieldSchema* msg);
   static const ::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType& range_element_type(const TableFieldSchema* msg);
 };
 
+const ::PROTOBUF_NAMESPACE_ID::Int64Value&
+TableFieldSchema::_Internal::timestamp_precision(const TableFieldSchema* msg) {
+  return *msg->timestamp_precision_;
+}
 const ::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType&
 TableFieldSchema::_Internal::range_element_type(const TableFieldSchema* msg) {
   return *msg->range_element_type_;
+}
+void TableFieldSchema::clear_timestamp_precision() {
+  if (GetArenaForAllocation() == nullptr && timestamp_precision_ != nullptr) {
+    delete timestamp_precision_;
+  }
+  timestamp_precision_ = nullptr;
 }
 TableFieldSchema::TableFieldSchema(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
@@ -675,6 +691,11 @@ TableFieldSchema::TableFieldSchema(const TableFieldSchema& from)
   } else {
     range_element_type_ = nullptr;
   }
+  if (from._internal_has_timestamp_precision()) {
+    timestamp_precision_ = new ::PROTOBUF_NAMESPACE_ID::Int64Value(*from.timestamp_precision_);
+  } else {
+    timestamp_precision_ = nullptr;
+  }
   ::memcpy(&type_, &from.type_,
     static_cast<size_t>(reinterpret_cast<char*>(&scale_) -
     reinterpret_cast<char*>(&type_)) + sizeof(scale_));
@@ -713,6 +734,7 @@ inline void TableFieldSchema::SharedDtor() {
   description_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   default_value_expression_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete range_element_type_;
+  if (this != internal_default_instance()) delete timestamp_precision_;
 }
 
 void TableFieldSchema::ArenaDtor(void* object) {
@@ -739,6 +761,10 @@ void TableFieldSchema::Clear() {
     delete range_element_type_;
   }
   range_element_type_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && timestamp_precision_ != nullptr) {
+    delete timestamp_precision_;
+  }
+  timestamp_precision_ = nullptr;
   ::memset(&type_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&scale_) -
       reinterpret_cast<char*>(&type_)) + sizeof(scale_));
@@ -840,6 +866,14 @@ const char* TableFieldSchema::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPA
       case 11:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
           ptr = ctx->ParseMessage(_internal_mutable_range_element_type(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.protobuf.Int64Value timestamp_precision = 27 [(.google.api.field_behavior) = OPTIONAL];
+      case 27:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 218)) {
+          ptr = ctx->ParseMessage(_internal_mutable_timestamp_precision(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -951,6 +985,14 @@ uint8_t* TableFieldSchema::_InternalSerialize(
         11, _Internal::range_element_type(this), target, stream);
   }
 
+  // .google.protobuf.Int64Value timestamp_precision = 27 [(.google.api.field_behavior) = OPTIONAL];
+  if (this->_internal_has_timestamp_precision()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        27, _Internal::timestamp_precision(this), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1000,6 +1042,13 @@ size_t TableFieldSchema::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *range_element_type_);
+  }
+
+  // .google.protobuf.Int64Value timestamp_precision = 27 [(.google.api.field_behavior) = OPTIONAL];
+  if (this->_internal_has_timestamp_precision()) {
+    total_size += 2 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *timestamp_precision_);
   }
 
   // .google.cloud.bigquery.storage.v1.TableFieldSchema.Type type = 2 [(.google.api.field_behavior) = REQUIRED];
@@ -1063,6 +1112,9 @@ void TableFieldSchema::MergeFrom(const TableFieldSchema& from) {
   }
   if (from._internal_has_range_element_type()) {
     _internal_mutable_range_element_type()->::google::cloud::bigquery::storage::v1::TableFieldSchema_FieldElementType::MergeFrom(from._internal_range_element_type());
+  }
+  if (from._internal_has_timestamp_precision()) {
+    _internal_mutable_timestamp_precision()->::PROTOBUF_NAMESPACE_ID::Int64Value::MergeFrom(from._internal_timestamp_precision());
   }
   if (from._internal_type() != 0) {
     _internal_set_type(from._internal_type());

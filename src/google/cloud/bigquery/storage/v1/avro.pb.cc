@@ -48,7 +48,9 @@ struct AvroRowsDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT AvroRowsDefaultTypeInternal _AvroRows_default_instance_;
 constexpr AvroSerializationOptions::AvroSerializationOptions(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
-  : enable_display_name_attribute_(false){}
+  : enable_display_name_attribute_(false)
+  , picos_timestamp_precision_(0)
+{}
 struct AvroSerializationOptionsDefaultTypeInternal {
   constexpr AvroSerializationOptionsDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -64,7 +66,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT AvroSerializationOptionsDefault
 }  // namespace cloud
 }  // namespace google
 static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto[3];
-static constexpr ::PROTOBUF_NAMESPACE_ID::EnumDescriptor const** file_level_enum_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto = nullptr;
+static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto[1];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto = nullptr;
 
 const uint32_t TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -90,6 +92,7 @@ const uint32_t TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2epro
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::AvroSerializationOptions, enable_display_name_attribute_),
+  PROTOBUF_FIELD_OFFSET(::google::cloud::bigquery::storage::v1::AvroSerializationOptions, picos_timestamp_precision_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::google::cloud::bigquery::storage::v1::AvroSchema)},
@@ -108,17 +111,25 @@ const char descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2f
   "proto\022 google.cloud.bigquery.storage.v1\""
   "\034\n\nAvroSchema\022\016\n\006schema\030\001 \001(\t\"A\n\010AvroRow"
   "s\022\036\n\026serialized_binary_rows\030\001 \001(\014\022\025\n\trow"
-  "_count\030\002 \001(\003B\002\030\001\"A\n\030AvroSerializationOpt"
-  "ions\022%\n\035enable_display_name_attribute\030\001 "
-  "\001(\010B\271\001\n$com.google.cloud.bigquery.storag"
-  "e.v1B\tAvroProtoP\001Z>cloud.google.com/go/b"
-  "igquery/storage/apiv1/storagepb;storagep"
-  "b\252\002 Google.Cloud.BigQuery.Storage.V1\312\002 G"
-  "oogle\\Cloud\\BigQuery\\Storage\\V1b\006proto3"
+  "_count\030\002 \001(\003B\002\030\001\"\335\002\n\030AvroSerializationOp"
+  "tions\022%\n\035enable_display_name_attribute\030\001"
+  " \001(\010\022u\n\031picos_timestamp_precision\030\002 \001(\0162"
+  "R.google.cloud.bigquery.storage.v1.AvroS"
+  "erializationOptions.PicosTimestampPrecis"
+  "ion\"\242\001\n\027PicosTimestampPrecision\022)\n%PICOS"
+  "_TIMESTAMP_PRECISION_UNSPECIFIED\020\000\022\036\n\032TI"
+  "MESTAMP_PRECISION_MICROS\020\001\022\035\n\031TIMESTAMP_"
+  "PRECISION_NANOS\020\002\022\035\n\031TIMESTAMP_PRECISION"
+  "_PICOS\020\003B\271\001\n$com.google.cloud.bigquery.s"
+  "torage.v1B\tAvroProtoP\001Z>cloud.google.com"
+  "/go/bigquery/storage/apiv1/storagepb;sto"
+  "ragepb\252\002 Google.Cloud.BigQuery.Storage.V"
+  "1\312\002 Google\\Cloud\\BigQuery\\Storage\\V1b\006pr"
+  "oto3"
   ;
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto = {
-  false, false, 439, descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto, "google/cloud/bigquery/storage/v1/avro.proto", 
+  false, false, 724, descriptor_table_protodef_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto, "google/cloud/bigquery/storage/v1/avro.proto", 
   &descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto_once, nullptr, 0, 3,
   schemas, file_default_instances, TableStruct_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto::offsets,
   file_level_metadata_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto, file_level_enum_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto, file_level_service_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto,
@@ -134,6 +145,31 @@ namespace cloud {
 namespace bigquery {
 namespace storage {
 namespace v1 {
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AvroSerializationOptions_PicosTimestampPrecision_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto);
+  return file_level_enum_descriptors_google_2fcloud_2fbigquery_2fstorage_2fv1_2favro_2eproto[0];
+}
+bool AvroSerializationOptions_PicosTimestampPrecision_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+      return true;
+    default:
+      return false;
+  }
+}
+
+#if (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::PICOS_TIMESTAMP_PRECISION_UNSPECIFIED;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::TIMESTAMP_PRECISION_MICROS;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::TIMESTAMP_PRECISION_NANOS;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::TIMESTAMP_PRECISION_PICOS;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::PicosTimestampPrecision_MIN;
+constexpr AvroSerializationOptions_PicosTimestampPrecision AvroSerializationOptions::PicosTimestampPrecision_MAX;
+constexpr int AvroSerializationOptions::PicosTimestampPrecision_ARRAYSIZE;
+#endif  // (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
 
 // ===================================================================
 
@@ -580,12 +616,17 @@ AvroSerializationOptions::AvroSerializationOptions(::PROTOBUF_NAMESPACE_ID::Aren
 AvroSerializationOptions::AvroSerializationOptions(const AvroSerializationOptions& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  enable_display_name_attribute_ = from.enable_display_name_attribute_;
+  ::memcpy(&enable_display_name_attribute_, &from.enable_display_name_attribute_,
+    static_cast<size_t>(reinterpret_cast<char*>(&picos_timestamp_precision_) -
+    reinterpret_cast<char*>(&enable_display_name_attribute_)) + sizeof(picos_timestamp_precision_));
   // @@protoc_insertion_point(copy_constructor:google.cloud.bigquery.storage.v1.AvroSerializationOptions)
 }
 
 inline void AvroSerializationOptions::SharedCtor() {
-enable_display_name_attribute_ = false;
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&enable_display_name_attribute_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&picos_timestamp_precision_) -
+    reinterpret_cast<char*>(&enable_display_name_attribute_)) + sizeof(picos_timestamp_precision_));
 }
 
 AvroSerializationOptions::~AvroSerializationOptions() {
@@ -615,7 +656,9 @@ void AvroSerializationOptions::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  enable_display_name_attribute_ = false;
+  ::memset(&enable_display_name_attribute_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&picos_timestamp_precision_) -
+      reinterpret_cast<char*>(&enable_display_name_attribute_)) + sizeof(picos_timestamp_precision_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -630,6 +673,15 @@ const char* AvroSerializationOptions::_InternalParse(const char* ptr, ::PROTOBUF
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
           enable_display_name_attribute_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .google.cloud.bigquery.storage.v1.AvroSerializationOptions.PicosTimestampPrecision picos_timestamp_precision = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_picos_timestamp_precision(static_cast<::google::cloud::bigquery::storage::v1::AvroSerializationOptions_PicosTimestampPrecision>(val));
         } else
           goto handle_unusual;
         continue;
@@ -668,6 +720,13 @@ uint8_t* AvroSerializationOptions::_InternalSerialize(
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(1, this->_internal_enable_display_name_attribute(), target);
   }
 
+  // .google.cloud.bigquery.storage.v1.AvroSerializationOptions.PicosTimestampPrecision picos_timestamp_precision = 2;
+  if (this->_internal_picos_timestamp_precision() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteEnumToArray(
+      2, this->_internal_picos_timestamp_precision(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -687,6 +746,12 @@ size_t AvroSerializationOptions::ByteSizeLong() const {
   // bool enable_display_name_attribute = 1;
   if (this->_internal_enable_display_name_attribute() != 0) {
     total_size += 1 + 1;
+  }
+
+  // .google.cloud.bigquery.storage.v1.AvroSerializationOptions.PicosTimestampPrecision picos_timestamp_precision = 2;
+  if (this->_internal_picos_timestamp_precision() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::EnumSize(this->_internal_picos_timestamp_precision());
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_cached_size_);
@@ -714,6 +779,9 @@ void AvroSerializationOptions::MergeFrom(const AvroSerializationOptions& from) {
   if (from._internal_enable_display_name_attribute() != 0) {
     _internal_set_enable_display_name_attribute(from._internal_enable_display_name_attribute());
   }
+  if (from._internal_picos_timestamp_precision() != 0) {
+    _internal_set_picos_timestamp_precision(from._internal_picos_timestamp_precision());
+  }
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -731,7 +799,12 @@ bool AvroSerializationOptions::IsInitialized() const {
 void AvroSerializationOptions::InternalSwap(AvroSerializationOptions* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(enable_display_name_attribute_, other->enable_display_name_attribute_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(AvroSerializationOptions, picos_timestamp_precision_)
+      + sizeof(AvroSerializationOptions::picos_timestamp_precision_)
+      - PROTOBUF_FIELD_OFFSET(AvroSerializationOptions, enable_display_name_attribute_)>(
+          reinterpret_cast<char*>(&enable_display_name_attribute_),
+          reinterpret_cast<char*>(&other->enable_display_name_attribute_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata AvroSerializationOptions::GetMetadata() const {

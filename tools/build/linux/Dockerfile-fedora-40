@@ -1,6 +1,6 @@
 # -*- Dockerfile -*-
 
-FROM fedora:37
+FROM fedora:40
 
 # -------------------------------------------------------------------------
 RUN yum install -y \
@@ -17,7 +17,7 @@ RUN R -q -e 'pak::local_install_deps(upgrade = FALSE)'
 
 # -------------------------------------------------------------------------
 # FIXME: We don't need this once grpc is in the system requirements db
-RUN dnf install -y grpc-devel pkgconf
+RUN dnf install -y grpc-devel pkgconf libzstd-devel lz4-devel
 
 # -------------------------------------------------------------------------
 # Call R CMD build first, so we get rid of Makevars, .o, .so, etc.
